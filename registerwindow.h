@@ -18,6 +18,8 @@ public:
 private slots:
     void on_backPushButton_clicked();
 
+    void on_registerPushButton_clicked();
+
 private:
     Ui::registerWindow *ui;
 };

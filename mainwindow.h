@@ -2,7 +2,9 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-
+#include "student.h"
+#include "teacher.h"
+#include <algorithm>
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -16,6 +18,11 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
+    void addStudent(const student& s);
+    void addTeacher(const teacher& t);
+    student* findStudent(const QString& username);
+    teacher* findTeacher(const QString& username);
+    int nxt_id = 2;
 
 private slots:
     void on_loginPushButton_clicked();
@@ -24,5 +31,9 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
+
+protected:
+    vector <student> registeredStudents;
+    vector <teacher> registeredTeachers;
 };
 #endif // MAINWINDOW_H

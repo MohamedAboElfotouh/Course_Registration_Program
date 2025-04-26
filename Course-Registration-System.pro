@@ -12,12 +12,18 @@ SOURCES += \
     login.cpp \
     main.cpp \
     mainwindow.cpp \
-    registerwindow.cpp
+    registerwindow.cpp \
+    student.cpp \
+    teacher.cpp \
+    user.cpp
 
 HEADERS += \
     login.h \
     mainwindow.h \
-    registerwindow.h
+    registerwindow.h \
+    student.h \
+    teacher.h \
+    user.h
 
 FORMS += \
     login.ui \

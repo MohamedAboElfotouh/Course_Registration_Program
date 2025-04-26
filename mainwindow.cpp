@@ -30,3 +30,37 @@ void MainWindow::on_registerPushButton_clicked()
     Register->show();
 }
 
+void MainWindow::addStudent(const student& s)
+{
+    registeredStudents.push_back(s);
+}
+
+void MainWindow::addTeacher(const teacher& t)
+{
+    registeredTeachers.push_back(t);
+}
+
+student* MainWindow::findStudent(const QString& username) {
+    auto it = find_if(registeredStudents.begin(), registeredStudents.end(),
+                           [&username](const student& Student) {
+                               return Student.getUsername() == username;
+                           });
+    if (it != registeredStudents.end()) {
+        return &(*it);
+    } else {
+        return nullptr;
+    }
+}
+
+teacher* MainWindow::findTeacher(const QString& username) {
+    auto it = find_if(registeredTeachers.begin(), registeredTeachers.end(),
+                           [&username](const teacher& Teacher) {
+                               return Teacher.getUsername() == username;
+                           });
+    if (it != registeredTeachers.end()) {
+        return &(*it);
+    } else {
+        return nullptr;
+    }
+}
+
