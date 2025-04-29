@@ -1,6 +1,6 @@
 #include "teacher.h"
 
-teacher::teacher(QString User, QString id, QString pass, QString first, QString last): user(User, id, pass, first, last) {}
+teacher::teacher(QString User, QString id, QString pass, QString first, QString last, QString dep): user(User, id, pass, first, last), department(dep) {}
 
 void teacher::setSalary(int s)
 {

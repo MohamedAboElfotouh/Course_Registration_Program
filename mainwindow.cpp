@@ -1,11 +1,10 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "login.h"
-#include "registerWindow.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+    , admin("admin", "1", "12345", "Mohamed", "AboElfotouh"), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
 }
@@ -22,22 +21,12 @@ void MainWindow::on_loginPushButton_clicked()
     Login->show();
 }
 
-
-void MainWindow::on_registerPushButton_clicked()
-{
-    hide();
-    registerWindow* Register = new registerWindow(this);
-    Register->show();
+void MainWindow::addStudent(const student& Student) {
+    registeredStudents.push_back(Student);
 }
 
-void MainWindow::addStudent(const student& s)
-{
-    registeredStudents.push_back(s);
-}
-
-void MainWindow::addTeacher(const teacher& t)
-{
-    registeredTeachers.push_back(t);
+void MainWindow::addTeacher(const teacher& Teacher) {
+    registeredTeachers.push_back(Teacher);
 }
 
 student* MainWindow::findStudent(const QString& username) {

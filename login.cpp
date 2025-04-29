@@ -2,7 +2,8 @@
 #include "ui_login.h"
 #include <QMessageBox>
 #include "mainwindow.h"
-
+#include <QtDebug>
+#include "adminwindow.h"
 login::login(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::login)
@@ -34,19 +35,29 @@ void login::on_loginPushButton_clicked()
         QString username = ui->usernameLineEdit->text();
         QString password = ui->passwordLineEdit->text();
         MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent());
-        student *s = mainWin->findStudent(username);
-        teacher *t = mainWin->findTeacher(username);
-        if(s && s->getPassword() == password)
+        if(username == mainWin->admin.getUsername() && password == mainWin->admin.getPassword())
         {
-            QMessageBox::information(this, "Successful", "Student logged in.");
-        }
-        else if(t && t->getPassword() == password)
-        {
-            QMessageBox::information(this, "Successful", "Teacher logged in");
+            adminWindow * Admin = new adminWindow(this);
+            hide();
+            Admin->show();
         }
         else
         {
-            QMessageBox::warning(this, "Error", "The username or password is incorrect.");
+            student *s = mainWin->findStudent(username);
+            teacher *t = mainWin->findTeacher(username);
+            if(s && s->getPassword() == password)
+            {
+                QMessageBox::information(this, "Successful", "Student logged in.");
+            }
+            else if(t && t->getPassword() == password)
+            {
+                QMessageBox::information(this, "Successful", "Teacher logged in");
+            }
+            else
+            {
+                qDebug() << mainWin->registeredTeachers[0].getUsername() << " " << mainWin->registeredTeachers[0].getPassword();
+                QMessageBox::warning(this, "Error", "The username or password is incorrect.");
+            }
         }
     }
 }

@@ -4,7 +4,7 @@
 class teacher : public user
 {
 public:
-    teacher(QString User, QString id, QString pass, QString first, QString last);
+    teacher(QString User, QString id, QString pass, QString first, QString last, QString dep);
     void setSalary(int s);
     void setDepartment(QString dep);
     int getSalary() const;

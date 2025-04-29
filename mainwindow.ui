@@ -34,13 +34,6 @@
       </property>
      </widget>
     </item>
-    <item>
-     <widget class="QPushButton" name="registerPushButton">
-      <property name="text">
-       <string>Register</string>
-      </property>
-     </widget>
-    </item>
    </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">

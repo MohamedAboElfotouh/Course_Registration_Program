@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>adminWindow</class>
+ <widget class="QDialog" name="adminWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>658</width>
+    <height>620</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>-10</y>
+     <width>351</width>
+     <height>61</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>30</pointsize>
+    </font>
+   </property>
+   <property name="text">
+    <string>Welcome, Admin!</string>
+   </property>
+  </widget>
+  <widget class="QWidget" name="layoutWidget_3">
+   <property name="geometry">
+    <rect>
+     <x>230</x>
+     <y>450</y>
+     <width>149</width>
+     <height>23</height>
+    </rect>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout_2">
+    <item>
+     <widget class="QPushButton" name="registerTeacherPushButton">
+      <property name="text">
+       <string>Register</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QLabel" name="registerStudentLabel">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>80</y>
+     <width>171</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>15</pointsize>
+    </font>
+   </property>
+   <property name="text">
+    <string>Register Student</string>
+   </property>
+  </widget>
+  <widget class="QWidget" name="layoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>120</y>
+     <width>261</width>
+     <height>97</height>
+    </rect>
+   </property>
+   <layout class="QFormLayout" name="formLayout_4">
+    <item row="0" column="0" colspan="2">
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="usernameStudentLabel">
+        <property name="text">
+         <string>Username:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="usernameStudentLineEdit"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="passwordStudentLabel">
+        <property name="text">
+         <string>Password:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="passwordStudentLineEdit">
+        <property name="echoMode">
+         <enum>QLineEdit::EchoMode::Password</enum>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item row="1" column="0" colspan="2">
+     <layout class="QFormLayout" name="formLayout_2">
+      <item row="0" column="0">
+       <widget class="QLabel" name="fisrtNameStudentLabel">
+        <property name="text">
+         <string>First Name:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lastNameStudentLabel">
+        <property name="text">
+         <string>Last Name:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="lastNameStudentLineEdit">
+        <property name="echoMode">
+         <enum>QLineEdit::EchoMode::Normal</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="firstNameStudentLineEdit"/>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="Line" name="line">
+   <property name="geometry">
+    <rect>
+     <x>87</x>
+     <y>260</y>
+     <width>481</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="orientation">
+    <enum>Qt::Orientation::Horizontal</enum>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="backPushButton">
+   <property name="geometry">
+    <rect>
+     <x>570</x>
+     <y>60</y>
+     <width>71</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Back</string>
+   </property>
+  </widget>
+  <widget class="QWidget" name="layoutWidget_2">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>310</y>
+     <width>353</width>
+     <height>91</height>
+    </rect>
+   </property>
+   <layout class="QFormLayout" name="formLayout_5">
+    <item row="0" column="0" colspan="2">
+     <layout class="QFormLayout" name="formLayout_3">
+      <item row="0" column="0">
+       <widget class="QLabel" name="usernameTeacherLabel">
+        <property name="text">
+         <string>Username:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="usernameTeacherLineEdit"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="passwordTeacherLabel">
+        <property name="text">
+         <string>Password:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="passwordTeacherLineEdit">
+        <property name="echoMode">
+         <enum>QLineEdit::EchoMode::Password</enum>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item row="1" column="0" colspan="2">
+     <layout class="QFormLayout" name="formLayout_6">
+      <item row="0" column="0">
+       <widget class="QLabel" name="fisrtNameTeacherLabel">
+        <property name="text">
+         <string>First Name:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="firstNameTeacherLineEdit"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lastNameTeacherLabel">
+        <property name="text">
+         <string>Last Name:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="lastNameTeacherLineEdit">
+        <property name="echoMode">
+         <enum>QLineEdit::EchoMode::Normal</enum>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QLabel" name="registerTeacherLabel">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>270</y>
+     <width>181</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>15</pointsize>
+    </font>
+   </property>
+   <property name="text">
+    <string>Register Teacher</string>
+   </property>
+  </widget>
+  <widget class="QWidget" name="layoutWidget_4">
+   <property name="geometry">
+    <rect>
+     <x>230</x>
+     <y>230</y>
+     <width>149</width>
+     <height>23</height>
+    </rect>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <item>
+     <widget class="QPushButton" name="registerStudentPushButton">
+      <property name="text">
+       <string>Register</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QLabel" name="departmentLabel">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>400</y>
+     <width>56</width>
+     <height>19</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Department:</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="departmentComboBox">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>400</y>
+     <width>411</width>
+     <height>19</height>
+    </rect>
+   </property>
+   <item>
+    <property name="text">
+     <string>Department of Rhetoric and Composition</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Arabic Language Instruction</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>​Department of English Language Instruction</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Accounting</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Economics</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Management</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Journalism and Mass Communication</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Law</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Public Policy and Administration</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Applied Linguistics and Educational Studies</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Arab and Islamic Civilizations</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of the Arts</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of English and Comparative Literature</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of History</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Philosophy</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Psychology</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Political Science</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Sociology, Egyptology and Anthropology</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Architecture</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Biology</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Chemistry</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Computer Science and Engineering </string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Construction Engineering</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Electronics and Communications Engineering</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Mathematics and Actuarial Science</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Mechanical Engineering</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Petroleum and Energy Engineering</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Physics</string>
+    </property>
+   </item>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -4,7 +4,7 @@
 #include <QMainWindow>
 #include "student.h"
 #include "teacher.h"
-#include <algorithm>
+#include "user.h"
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -23,6 +23,9 @@ public:
     student* findStudent(const QString& username);
     teacher* findTeacher(const QString& username);
     int nxt_id = 2;
+    const user admin;
+    vector <student> registeredStudents;
+    vector <teacher> registeredTeachers;
 
 private slots:
     void on_loginPushButton_clicked();
@@ -32,8 +35,5 @@ private slots:
 private:
     Ui::MainWindow *ui;
 
-protected:
-    vector <student> registeredStudents;
-    vector <teacher> registeredTeachers;
 };
 #endif // MAINWINDOW_H
