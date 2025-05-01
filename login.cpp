@@ -4,6 +4,7 @@
 #include "mainwindow.h"
 #include <QtDebug>
 #include "adminwindow.h"
+#include "dashboard.h"
 login::login(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::login)
@@ -48,6 +49,10 @@ void login::on_loginPushButton_clicked()
             {
                 QString userRole = u->getRole();
                 QMessageBox::information(this, "Successful", userRole + " logged in.");
+
+                Dashboard *dashboard = new Dashboard(u->getFirstName(), nullptr);
+                hide();
+                dashboard->show();
             }
             else
             {

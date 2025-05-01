@@ -1,12 +1,17 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "login.h"
+#include <QFile>
+#include <QTextStream>
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , admin("admin", "1", "12345", "Mohamed", "AboElfotouh", "Admin"), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    nxt_id = 1;
+   loadUsersFromFile();
 }
 
 MainWindow::~MainWindow()
@@ -14,6 +19,7 @@ MainWindow::~MainWindow()
     for (user* u : registeredUsers) {
         delete u;
     }
+
     delete ui;
 }
 
@@ -34,6 +40,7 @@ int MainWindow::getUserNum()
 }
 void MainWindow::addUser(user* u) {
     registeredUsers.push_back(u);
+
 }
 
 
@@ -44,6 +51,62 @@ user* MainWindow::findUser(const QString& username) {
         }
     }
     return nullptr;
+}
+
+void MainWindow::loadUsersFromFile()
+{
+    QFile file("./users.txt");
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        return;
+    }
+    QTextStream in(&file);
+    while (!in.atEnd()) {
+        QString line = in.readLine().trimmed();
+        if (line.isEmpty()) continue;
+        QStringList parts = line.split(",");
+        if (parts.size() != 7) continue;
+        QString username = parts[0];
+        QString firstName = parts[1];
+        QString lastName = parts[2];
+        QString id = parts[3];
+        QString password = parts[4];
+        QString role = parts[5];
+        QString deptOrDot = parts[6];
+
+        user* u = nullptr;
+        if (role == "Teacher" && deptOrDot != ".") {
+            u = new teacher(username, id, password, firstName, lastName, role, deptOrDot);
+        } else {
+            u = new student(username, id, password, firstName, lastName, role);
+        }
+        registeredUsers.push_back(u);
+
+
+    }
+    file.close();
+}
+
+void MainWindow::saveUsersToFile()
+{
+    QFile file("./users.txt");
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
+ QMessageBox::warning(this, "Error", "Cannot save users file.");
+        return;
+    }
+    QTextStream out(&file);
+    for (user* u : registeredUsers) {
+
+        out << u->getUsername() << ","<< u->getFirstName() << ","<< u->getLastName() << ","<< u->getID() << ","<< u->getPassword() << ","
+            << u->getRole() << ",";
+        if (u->getRole() == "Teacher") {
+            teacher* t = dynamic_cast<teacher*>(u);
+            out << t->getDepartment();
+        } else {
+            out << ".";
+        }
+        out << "\n";
+    }
+    file.close();
 }
 
 

@@ -81,6 +81,7 @@ void adminWindow::on_registerStudentPushButton_clicked()
             ui->usersTableWidget->setRowCount(ui->usersTableWidget->rowCount() + 1);
             enterNewRow(u, curRowNum);
             curRowNum++;
+            mainWin->saveUsersToFile();
         }
         else
         {

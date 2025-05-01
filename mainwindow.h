@@ -24,6 +24,8 @@ public:
     user admin;
     int getUserNum();
     user* getUser(int idx);
+    void saveUsersToFile();
+    void loadUsersFromFile();
 
 private slots:
     void on_loginPushButton_clicked();

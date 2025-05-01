@@ -21,3 +21,5 @@ QString user::getUsername() const{return username;}
 QString user::getPassword() const{return password;}
 
 QString user::getRole() const{return role;}
+
+
