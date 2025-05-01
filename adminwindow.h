@@ -2,7 +2,7 @@
 #define ADMINWINDOW_H
 
 #include <QDialog>
-
+#include "user.h"
 namespace Ui {
 class adminWindow;
 }
@@ -24,6 +24,9 @@ private slots:
 
 private:
     Ui::adminWindow *ui;
+    bool validateData(QString username, QString password);
+    int curRowNum;
+    void enterNewRow(user* u, int rowNum);
 };
 
 #endif // ADMINWINDOW_H

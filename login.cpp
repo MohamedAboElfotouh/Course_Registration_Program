@@ -43,19 +43,14 @@ void login::on_loginPushButton_clicked()
         }
         else
         {
-            student *s = mainWin->findStudent(username);
-            teacher *t = mainWin->findTeacher(username);
-            if(s && s->getPassword() == password)
+            user *u = mainWin->findUser(username);
+            if(u && u->getPassword() == password)
             {
-                QMessageBox::information(this, "Successful", "Student logged in.");
-            }
-            else if(t && t->getPassword() == password)
-            {
-                QMessageBox::information(this, "Successful", "Teacher logged in");
+                QString userRole = u->getRole();
+                QMessageBox::information(this, "Successful", userRole + " logged in.");
             }
             else
             {
-                qDebug() << mainWin->registeredTeachers[0].getUsername() << " " << mainWin->registeredTeachers[0].getPassword();
                 QMessageBox::warning(this, "Error", "The username or password is incorrect.");
             }
         }

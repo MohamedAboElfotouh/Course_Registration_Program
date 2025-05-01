@@ -18,22 +18,19 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
-    void addStudent(const student& s);
-    void addTeacher(const teacher& t);
-    student* findStudent(const QString& username);
-    teacher* findTeacher(const QString& username);
+    void addUser(user* u);
+    user* findUser(const QString& username);
     int nxt_id = 2;
-    const user admin;
-    vector <student> registeredStudents;
-    vector <teacher> registeredTeachers;
+    user admin;
+    int getUserNum();
+    user* getUser(int idx);
 
 private slots:
     void on_loginPushButton_clicked();
 
-    void on_registerPushButton_clicked();
-
 private:
     Ui::MainWindow *ui;
+    vector <user*> registeredUsers;
 
 };
 #endif // MAINWINDOW_H

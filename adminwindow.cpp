@@ -2,6 +2,7 @@
 #include "ui_adminwindow.h"
 #include <QMessageBox>
 #include "mainwindow.h"
+#include "teacher.h"
 #include <QtDebug>
 
 adminWindow::adminWindow(QWidget *parent)
@@ -9,8 +10,34 @@ adminWindow::adminWindow(QWidget *parent)
     , ui(new Ui::adminWindow)
 {
     ui->setupUi(this);
+    MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent()->parent());
+    curRowNum = 1;
+    int rowSize = mainWin->getUserNum() + 1;
+    ui->usersTableWidget->setRowCount(rowSize);
+    user *adminPtr = &(mainWin->admin);
+    enterNewRow(adminPtr, 0);
+    for(curRowNum; curRowNum < rowSize; curRowNum++)
+    {
+        user *u = mainWin->getUser(curRowNum - 1);
+        enterNewRow(u, curRowNum);
+    }
 }
 
+void adminWindow::enterNewRow(user *u, int rowNum)
+{
+    ui->usersTableWidget->setItem(rowNum, 0, new QTableWidgetItem(u->getUsername()));
+    ui->usersTableWidget->setItem(rowNum, 1, new QTableWidgetItem(u->getFirstName()));
+    ui->usersTableWidget->setItem(rowNum, 2, new QTableWidgetItem(u->getLastName()));
+    ui->usersTableWidget->setItem(rowNum, 3, new QTableWidgetItem(u->getID()));
+    ui->usersTableWidget->setItem(rowNum, 4, new QTableWidgetItem(u->getRole()));
+
+    QString dept = "";
+    if (u->getRole() == "Teacher") {
+        teacher* t = dynamic_cast<teacher*>(u);
+        dept = t->getDepartment();
+    }
+    ui->usersTableWidget->setItem(rowNum, 5, new QTableWidgetItem(dept));
+}
 adminWindow::~adminWindow()
 {
     delete ui;
@@ -22,7 +49,11 @@ void adminWindow::on_backPushButton_clicked()
     parentWidget()->show();
 }
 
-
+bool adminWindow::validateData(QString username, QString password)
+{
+    MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent()->parent());
+    return (username != "admin") && (password.size() >= 8) && !(mainWin->findUser(username));
+}
 void adminWindow::on_registerStudentPushButton_clicked()
 {
     bool missingInfo = ui->usernameStudentLineEdit->text().isEmpty() || ui->passwordStudentLineEdit->text().isEmpty()
@@ -38,12 +69,23 @@ void adminWindow::on_registerStudentPushButton_clicked()
         QString password = ui->passwordStudentLineEdit->text();
         QString firstName = ui->firstNameStudentLineEdit->text();
         QString lastName = ui->lastNameStudentLineEdit->text();
-        MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent()->parent());
-        QString cur_id = QString::number(mainWin->nxt_id);
-        student s(username,cur_id ,password, firstName, lastName);
-        mainWin->addStudent(s);
-        QMessageBox::information(this, "Done", "Student added.");
-        mainWin->nxt_id++;
+        if(validateData(username, password))
+        {
+            MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent()->parent());
+            QString cur_id = QString::number(mainWin->nxt_id);
+            student* s = new student(username,cur_id ,password, firstName, lastName, "Student");
+            user *u = s;
+            mainWin->addUser(u);
+            QMessageBox::information(this, "Done", "Student added.");
+            mainWin->nxt_id++;
+            ui->usersTableWidget->setRowCount(ui->usersTableWidget->rowCount() + 1);
+            enterNewRow(u, curRowNum);
+            curRowNum++;
+        }
+        else
+        {
+            QMessageBox::warning(this, "Error", "Username already exists or password length is insuffiecient. (8 characters minimum.");
+        }
     }
 }
 
@@ -64,12 +106,23 @@ void adminWindow::on_registerTeacherPushButton_clicked()
         QString firstName = ui->firstNameTeacherLineEdit->text();
         QString lastName = ui->lastNameTeacherLineEdit->text();
         QString department = ui->departmentComboBox->currentText();
-        MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent()->parent());
-        QString cur_id = QString::number(mainWin->nxt_id);
-        teacher t(username,cur_id ,password, firstName, lastName, department);
-        mainWin->addTeacher(t);
-        QMessageBox::information(this, "Done", "Teacher added.");
-        mainWin->nxt_id++;
+        if(validateData(username, password))
+        {
+            MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent()->parent());
+            QString cur_id = QString::number(mainWin->nxt_id);
+            teacher* t = new teacher(username,cur_id ,password, firstName, lastName, "Teacher", department);
+            user* u = t;
+            mainWin->addUser(u);
+            QMessageBox::information(this, "Done", "Teacher added.");
+            mainWin->nxt_id++;
+            ui->usersTableWidget->setRowCount(ui->usersTableWidget->rowCount() + 1);
+            enterNewRow(u, curRowNum);
+            curRowNum++;
+        }
+        else
+        {
+            QMessageBox::warning(this, "Error", "Username already exists or password length is insuffiecient. (8 characters minimum.)");
+        }
     }
 }
 

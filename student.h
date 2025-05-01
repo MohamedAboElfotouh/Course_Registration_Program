@@ -4,7 +4,7 @@
 class student : public user
 {
 public:
-    student(QString user, QString id, QString pass, QString first, QString last);
+    student(QString user, QString id, QString pass, QString first, QString last, QString r);
     void setMajor(QString mj);
     void updateCredits(int cr);
     int getCredits() const;
