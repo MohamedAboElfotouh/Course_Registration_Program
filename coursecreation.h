@@ -1,22 +1,25 @@
 #ifndef COURSECREATION_H
 #define COURSECREATION_H
 
-#include <QWidget>
+#include <QDialog>
 
 namespace Ui {
-class CourseCreation;
+class courseCreation;
 }
 
-class CourseCreation : public QWidget
+class courseCreation : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit CourseCreation(QWidget *parent = nullptr);
-    ~CourseCreation();
+    explicit courseCreation(QWidget *parent = nullptr);
+    ~courseCreation();
+
+private slots:
+    void on_Back_clicked();
 
 private:
-    Ui::CourseCreation *ui;
+    Ui::courseCreation *ui;
 };
 
 #endif // COURSECREATION_H

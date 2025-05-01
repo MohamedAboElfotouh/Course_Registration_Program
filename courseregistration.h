@@ -1,22 +1,25 @@
 #ifndef COURSEREGISTRATION_H
 #define COURSEREGISTRATION_H
 
-#include <QWidget>
+#include <QDialog>
 
 namespace Ui {
-class CourseRegistration;
+class courseRegistration;
 }
 
-class CourseRegistration : public QWidget
+class courseRegistration : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit CourseRegistration(QWidget *parent = nullptr);
-    ~CourseRegistration();
+    explicit courseRegistration(QWidget *parent = nullptr);
+    ~courseRegistration();
+
+private slots:
+    void on_Back_clicked();
 
 private:
-    Ui::CourseRegistration *ui;
+    Ui::courseRegistration *ui;
 };
 
 #endif // COURSEREGISTRATION_H

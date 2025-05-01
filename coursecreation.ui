@@ -1,49 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>CourseCreation</class>
- <widget class="QWidget" name="CourseCreation">
+ <class>courseCreation</class>
+ <widget class="QDialog" name="courseCreation">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1190</width>
-    <height>740</height>
+    <width>771</width>
+    <height>515</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>Dialog</string>
   </property>
-  <widget class="QPushButton" name="Clear">
+  <widget class="QPushButton" name="Back">
    <property name="geometry">
     <rect>
-     <x>720</x>
-     <y>490</y>
+     <x>650</x>
+     <y>460</y>
      <width>83</width>
      <height>29</height>
     </rect>
    </property>
    <property name="text">
-    <string>Clear all</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="SuccessErrorMessage">
-   <property name="geometry">
-    <rect>
-     <x>150</x>
-     <y>490</y>
-     <width>321</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Please fill out this form to create a course</string>
+    <string>Back</string>
    </property>
   </widget>
   <widget class="QPushButton" name="CreateCourse">
    <property name="geometry">
     <rect>
-     <x>600</x>
-     <y>490</y>
+     <x>530</x>
+     <y>460</y>
      <width>83</width>
      <height>29</height>
     </rect>
@@ -55,9 +42,9 @@
   <widget class="QWidget" name="formLayoutWidget">
    <property name="geometry">
     <rect>
-     <x>100</x>
-     <y>220</y>
-     <width>1051</width>
+     <x>30</x>
+     <y>190</y>
+     <width>621</width>
      <height>211</height>
     </rect>
    </property>
@@ -127,6 +114,19 @@
      <widget class="QLineEdit" name="InstructorName"/>
     </item>
    </layout>
+  </widget>
+  <widget class="QLabel" name="SuccessErrorMessage">
+   <property name="geometry">
+    <rect>
+     <x>80</x>
+     <y>460</y>
+     <width>321</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Please fill out this form to create a course</string>
+   </property>
   </widget>
  </widget>
  <resources/>

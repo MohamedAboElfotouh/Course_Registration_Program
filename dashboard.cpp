@@ -1,15 +1,30 @@
 #include "dashboard.h"
 #include "ui_dashboard.h"
-
-Dashboard::Dashboard(const QString &studentName, QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::Dashboard)
+#include "courseregistration.h"
+dashboard::dashboard(QString firstName, QWidget *parent)
+    : QDialog(parent)
+    , ui(new Ui::dashboard)
 {
     ui->setupUi(this);
-    ui->welcomeLabel->setText("Welcome, " + studentName + "!");
+    ui->welcomeLabel->setText("Welcome, " + firstName);
 }
 
-Dashboard::~Dashboard()
+dashboard::~dashboard()
 {
     delete ui;
 }
+
+void dashboard::on_Back_clicked()
+{
+    hide();
+    parentWidget()->show();
+}
+
+
+void dashboard::on_RegisterOrDrop_clicked()
+{
+    courseRegistration* Register = new courseRegistration(this);
+    hide();
+    Register->show();
+}
+

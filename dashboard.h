@@ -1,23 +1,27 @@
 #ifndef DASHBOARD_H
 #define DASHBOARD_H
 
-#include <QWidget>
-#include <QString>
+#include <QDialog>
 
 namespace Ui {
-class Dashboard;
+class dashboard;
 }
 
-class Dashboard : public QWidget
+class dashboard : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit Dashboard(const QString &studentName, QWidget *parent = nullptr);
-    ~Dashboard();
+    explicit dashboard(QString firstName, QWidget *parent = nullptr);
+    ~dashboard();
+
+private slots:
+    void on_Back_clicked();
+
+    void on_RegisterOrDrop_clicked();
 
 private:
-    Ui::Dashboard *ui;
+    Ui::dashboard *ui;
 };
 
 #endif // DASHBOARD_H

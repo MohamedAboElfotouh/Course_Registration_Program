@@ -1,14 +1,21 @@
 #include "courseregistration.h"
 #include "ui_courseregistration.h"
 
-CourseRegistration::CourseRegistration(QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::CourseRegistration)
+courseRegistration::courseRegistration(QWidget *parent)
+    : QDialog(parent)
+    , ui(new Ui::courseRegistration)
 {
     ui->setupUi(this);
 }
 
-CourseRegistration::~CourseRegistration()
+courseRegistration::~courseRegistration()
 {
     delete ui;
 }
+
+void courseRegistration::on_Back_clicked()
+{
+    hide();
+    parentWidget()->show();
+}
+

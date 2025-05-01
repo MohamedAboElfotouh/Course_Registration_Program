@@ -50,9 +50,9 @@ void login::on_loginPushButton_clicked()
                 QString userRole = u->getRole();
                 QMessageBox::information(this, "Successful", userRole + " logged in.");
 
-                Dashboard *dashboard = new Dashboard(u->getFirstName(), nullptr);
+                dashboard *Dashboard = new dashboard(u->getFirstName(), this);
                 hide();
-                dashboard->show();
+                Dashboard->show();
             }
             else
             {

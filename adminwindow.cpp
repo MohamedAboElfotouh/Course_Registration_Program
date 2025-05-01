@@ -4,6 +4,7 @@
 #include "mainwindow.h"
 #include "teacher.h"
 #include <QtDebug>
+#include "coursecreation.h"
 
 adminWindow::adminWindow(QWidget *parent)
     : QDialog(parent)
@@ -119,11 +120,20 @@ void adminWindow::on_registerTeacherPushButton_clicked()
             ui->usersTableWidget->setRowCount(ui->usersTableWidget->rowCount() + 1);
             enterNewRow(u, curRowNum);
             curRowNum++;
+            mainWin->saveUsersToFile();
         }
         else
         {
             QMessageBox::warning(this, "Error", "Username already exists or password length is insuffiecient. (8 characters minimum.)");
         }
     }
+}
+
+
+void adminWindow::on_createCourseBackPushButton_clicked()
+{
+    courseCreation *createCourse = new courseCreation(this);
+    hide();
+    createCourse->show();
 }
 

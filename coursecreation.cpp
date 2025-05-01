@@ -1,14 +1,21 @@
 #include "coursecreation.h"
 #include "ui_coursecreation.h"
 
-CourseCreation::CourseCreation(QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::CourseCreation)
+courseCreation::courseCreation(QWidget *parent)
+    : QDialog(parent)
+    , ui(new Ui::courseCreation)
 {
     ui->setupUi(this);
 }
 
-CourseCreation::~CourseCreation()
+courseCreation::~courseCreation()
 {
     delete ui;
 }
+
+void courseCreation::on_Back_clicked()
+{
+    hide();
+    parentWidget()->show();
+}
+
