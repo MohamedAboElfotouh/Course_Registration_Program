@@ -73,13 +73,13 @@ void MainWindow::loadUsersFromFile()
         QString id = parts[3];
         QString password = parts[4];
         QString role = parts[5];
-        QString deptOrDot = parts[6];
+        QString DeptOrMajor = parts[6];
 
         user* u = nullptr;
-        if (role == "Teacher" && deptOrDot != ".") {
-            u = new teacher(username, id, password, firstName, lastName, role, deptOrDot);
+        if (role == "Teacher" ) {
+            u = new teacher(username, id, password, firstName, lastName, role, DeptOrMajor);
         } else {
-            u = new student(username, id, password, firstName, lastName, role);
+            u = new student(username, id, password, firstName, lastName, role , DeptOrMajor);
         }
         registeredUsers.push_back(u);
 
@@ -104,7 +104,8 @@ void MainWindow::saveUsersToFile()
             teacher* t = dynamic_cast<teacher*>(u);
             out << t->getDepartment();
         } else {
-            out << ".";
+         student* s = dynamic_cast<student*>(u);
+            out<< s->getMajor();
         }
         out << "\n";
     }

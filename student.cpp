@@ -1,6 +1,6 @@
 #include "student.h"
 
-student::student(QString User, QString id, QString pass, QString first, QString last, QString r): user(User, id, pass, first, last, r) {}
+student::student(QString User, QString id, QString pass, QString first, QString last, QString r , QString major1): user(User, id, pass, first, last, r) , major(major1){}
 
 void student::setMajor(QString mj)
 {

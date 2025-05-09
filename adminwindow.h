@@ -18,9 +18,7 @@ public:
 private slots:
     void on_backPushButton_clicked();
 
-    void on_registerStudentPushButton_clicked();
-
-    void on_registerTeacherPushButton_clicked();
+    void on_Register_clicked();
 
     void on_createCourseBackPushButton_clicked();
 
