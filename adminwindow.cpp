@@ -1,17 +1,15 @@
 #include "adminwindow.h"
 #include "ui_adminwindow.h"
 #include <QMessageBox>
-#include "mainwindow.h"
 #include "teacher.h"
 #include <QtDebug>
 #include "coursecreation.h"
 
-adminWindow::adminWindow(QWidget *parent)
+adminwindow::adminwindow(MainWindow* m, QWidget *parent)
     : QDialog(parent)
-    , ui(new Ui::adminWindow)
+    , ui(new Ui::adminwindow), mainWin(m)
 {
     ui->setupUi(this);
-    MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent()->parent());
     curRowNum = 1;
     int rowSize = mainWin->getUserNum() + 1;
     ui->usersTableWidget->setRowCount(rowSize);
@@ -46,7 +44,7 @@ adminWindow::adminWindow(QWidget *parent)
 
 }
 
-void adminWindow::enterNewRow(user *u, int rowNum)
+void adminwindow::enterNewRow(user *u, int rowNum)
 {
     ui->usersTableWidget->setItem(rowNum, 0, new QTableWidgetItem(u->getUsername()));
     ui->usersTableWidget->setItem(rowNum, 1, new QTableWidgetItem(u->getFirstName()));
@@ -59,32 +57,31 @@ void adminWindow::enterNewRow(user *u, int rowNum)
         teacher* t = dynamic_cast<teacher*>(u);
         DeptOrMajor = t->getDepartment();
     }
-    else {
+    else if (u->getRole() == "Student"){
         student* s = dynamic_cast<student*>(u);
         DeptOrMajor = s->getMajor();
     }
     ui->usersTableWidget->setItem(rowNum, 5, new QTableWidgetItem(DeptOrMajor));
 }
-adminWindow::~adminWindow()
+adminwindow::~adminwindow()
 {
     delete ui;
 }
 
-void adminWindow::on_backPushButton_clicked()
+void adminwindow::on_backPushButton_clicked()
 {
     hide();
     parentWidget()->show();
 }
 
-bool adminWindow::validateData(QString username, QString password)
+bool adminwindow::validateData(QString username, QString password)
 {
-    MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent()->parent());
     return (username != "admin") && (password.size() >= 8) && !(mainWin->findUser(username));
 }
 
 
 
-void adminWindow::on_createCourseBackPushButton_clicked()
+void adminwindow::on_createCourseBackPushButton_clicked()
 {
     courseCreation *createCourse = new courseCreation(this);
     hide();
@@ -92,12 +89,12 @@ void adminWindow::on_createCourseBackPushButton_clicked()
 }
 
 
-void adminWindow::on_Register_clicked()
+void adminwindow::on_Register_clicked()
 {
     if(ui->Teacher->isChecked())
-   {
+    {
         bool missingInfo = ui->UsernameLineEdit->text().isEmpty() || ui->PasswordLineEdit->text().isEmpty() ||
-        ui->FirstNameLineEdit->text().isEmpty() ||  ui->LastNameLineEdit->text().isEmpty();
+                           ui->FirstNameLineEdit->text().isEmpty() ||  ui->LastNameLineEdit->text().isEmpty();
         if(missingInfo)
         {
             QMessageBox::warning(this, "Error", "Please fill in all required fields.");
@@ -112,7 +109,6 @@ void adminWindow::on_Register_clicked()
             QString department = ui->Department->currentText();
             if(validateData(username, password))
             {
-                MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent()->parent());
                 QString cur_id = QString::number(mainWin->nxt_id);
                 teacher* t = new teacher(username,cur_id ,password, firstName, lastName, "Teacher", department);
                 user* u = t;
@@ -134,7 +130,7 @@ void adminWindow::on_Register_clicked()
     else if(ui->Student->isChecked()){
 
         bool missingInfo = ui->UsernameLineEdit->text().isEmpty() || ui->PasswordLineEdit->text().isEmpty() ||
-        ui->FirstNameLineEdit->text().isEmpty() ||  ui->LastNameLineEdit->text().isEmpty();
+                           ui->FirstNameLineEdit->text().isEmpty() ||  ui->LastNameLineEdit->text().isEmpty();
         if(missingInfo)
         {
             QMessageBox::warning(this, "Error", "Please fill in all required fields.");
@@ -149,7 +145,6 @@ void adminWindow::on_Register_clicked()
             QString Major = ui ->Major->currentText();
             if(validateData(username, password))
             {
-                MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent()->parent());
                 QString cur_id = QString::number(mainWin->nxt_id);
                 student* s = new student(username,cur_id ,password, firstName, lastName, "Student" , Major);
                 user *u = s;
@@ -170,8 +165,8 @@ void adminWindow::on_Register_clicked()
     }
 
     else{
-            QMessageBox::warning(this, "Error", "Please Choose eithet teacher or Student :");
-        }
+        QMessageBox::warning(this, "Error", "Please Choose eithet teacher or Student :");
+    }
 
 }
 

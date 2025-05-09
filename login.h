@@ -1,6 +1,6 @@
 #ifndef LOGIN_H
 #define LOGIN_H
-
+#include "mainwindow.h"
 #include <QDialog>
 
 namespace Ui {
@@ -12,7 +12,7 @@ class login : public QDialog
     Q_OBJECT
 
 public:
-    explicit login(QWidget *parent = nullptr);
+    explicit login(MainWindow* m, QWidget *parent = nullptr);
     ~login();
 
 private slots:
@@ -22,6 +22,7 @@ private slots:
 
 private:
     Ui::login *ui;
+    MainWindow* mainWin;
 };
 
 #endif // LOGIN_H

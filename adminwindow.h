@@ -3,17 +3,18 @@
 
 #include <QDialog>
 #include "user.h"
+#include "mainwindow.h"
 namespace Ui {
-class adminWindow;
+class adminwindow;
 }
 
-class adminWindow : public QDialog
+class adminwindow : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit adminWindow(QWidget *parent = nullptr);
-    ~adminWindow();
+    explicit adminwindow(MainWindow* m, QWidget *parent = nullptr);
+    ~adminwindow();
 
 private slots:
     void on_backPushButton_clicked();
@@ -23,10 +24,11 @@ private slots:
     void on_createCourseBackPushButton_clicked();
 
 private:
-    Ui::adminWindow *ui;
+    Ui::adminwindow *ui;
     bool validateData(QString username, QString password);
     int curRowNum;
     void enterNewRow(user* u, int rowNum);
+    MainWindow* mainWin;
 };
 
 #endif // ADMINWINDOW_H

@@ -5,9 +5,9 @@
 #include <QtDebug>
 #include "adminwindow.h"
 #include "dashboard.h"
-login::login(QWidget *parent)
+login::login(MainWindow* m, QWidget *parent)
     : QDialog(parent)
-    , ui(new Ui::login)
+    , ui(new Ui::login), mainWin(m)
 {
     ui->setupUi(this);
 }
@@ -35,10 +35,9 @@ void login::on_loginPushButton_clicked()
     {
         QString username = ui->usernameLineEdit->text();
         QString password = ui->passwordLineEdit->text();
-        MainWindow *mainWin = qobject_cast<MainWindow*>(this->parent());
         if(username == mainWin->admin.getUsername() && password == mainWin->admin.getPassword())
         {
-            adminWindow * Admin = new adminWindow(this);
+            adminwindow * Admin = new adminwindow(mainWin);
             hide();
             Admin->show();
         }
