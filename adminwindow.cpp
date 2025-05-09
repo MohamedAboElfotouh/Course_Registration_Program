@@ -17,10 +17,12 @@ adminWindow::adminWindow(QWidget *parent)
     ui->usersTableWidget->setRowCount(rowSize);
     user *adminPtr = &(mainWin->admin);
     enterNewRow(adminPtr, 0);
+    mainWin->nxt_id++;
     for(curRowNum; curRowNum < rowSize; curRowNum++)
     {
         user *u = mainWin->getUser(curRowNum - 1);
         enterNewRow(u, curRowNum);
+        mainWin->nxt_id++;
     }
 }
 
