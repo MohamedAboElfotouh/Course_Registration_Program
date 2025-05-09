@@ -16,6 +16,7 @@ SOURCES += \
     login.cpp \
     main.cpp \
     mainwindow.cpp \
+    schedule.cpp \
     student.cpp \
     teacher.cpp \
     user.cpp
@@ -27,6 +28,7 @@ HEADERS += \
     dashboard.h \
     login.h \
     mainwindow.h \
+    schedule.h \
     student.h \
     teacher.h \
     user.h

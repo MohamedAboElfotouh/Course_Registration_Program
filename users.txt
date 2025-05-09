@@ -1,5 +1,0 @@
-Mohamed-AboElfotouh,Mohamed,AboElfotouh,1,12345678,Student,.
-Ali-Ahmed,Ali,Ahmed,2,itisali1,Teacher,Department of Computer Science and Engineering
-ali,ali,ali,1,12345678,Student,.
-Ali,ali,ali,2,12345678,Student,.
-salah,salah,salah,3,12345678,Teacher,Department of Accounting
