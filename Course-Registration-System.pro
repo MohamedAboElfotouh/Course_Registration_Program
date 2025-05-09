@@ -10,7 +10,9 @@ CONFIG += c++17
 
 SOURCES += \
     adminwindow.cpp \
+    course.cpp \
     coursecreation.cpp \
+    coursemanagement.cpp \
     courseregistration.cpp \
     dashboard.cpp \
     login.cpp \
@@ -23,7 +25,9 @@ SOURCES += \
 
 HEADERS += \
     adminwindow.h \
+    course.h \
     coursecreation.h \
+    coursemanagement.h \
     courseregistration.h \
     dashboard.h \
     login.h \
@@ -36,6 +40,7 @@ HEADERS += \
 FORMS += \
     adminwindow.ui \
     coursecreation.ui \
+    coursemanagement.ui \
     courseregistration.ui \
     dashboard.ui \
     login.ui \
