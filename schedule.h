@@ -10,6 +10,11 @@ public:
     int getStartingMin();
     int geEndingHour();
     int getEndingMin();
+    void setStartingHour(int sh);
+    void setStartingMin(int sm);
+    void setndingHour(int eh);
+    void setEndingMin(int em);
+    void setDays(vector <char> ds);
 
 private:
     vector <char> days;
