@@ -45,13 +45,15 @@ void MainWindow::addUser(user* u) {
 
 
 user* MainWindow::findUser(const QString& username) {
+    QString lowerUsername = username.toLower(); // Convert input usernames to lowercase first before we compare them.
     for (user* u : registeredUsers) {
-        if (u && u->getUsername() == username) {
+        if (u && u->getUsername().toLower() == lowerUsername) { // Compare lowercase usernames so the usernames is not case sensitive anymore.
             return u;
         }
     }
     return nullptr;
 }
+
 
 void MainWindow::loadUsersFromFile()
 {
