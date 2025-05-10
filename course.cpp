@@ -1,5 +1,5 @@
 #include "course.h"
-course::course(vector<char> ds, int sh, int sm, int eh, int em, unsigned int cr_hrs, string nm, int code, int max_cp, string dep, teacher* t) : course_schedule(ds, sh, sm, eh, em)
+course::course(vector<QChar> ds, int sh, int sm, int eh, int em, unsigned int cr_hrs, QString nm, int code, int max_cp, QString dep, teacher* t) : course_schedule(ds, sh, sm, eh, em)
 {
     credit_hours = cr_hrs;
     name = nm;
@@ -18,7 +18,7 @@ int course::getStartingMin()
 {
     return course_schedule.getStartingMin();
 }
-int course::geEndingHour()
+int course::getEndingHour()
 {
     return course_schedule.geEndingHour();
 }
@@ -42,11 +42,11 @@ unsigned int course::getCreditHours()
 {
     return credit_hours;
 }
-string course::getName()
+QString course::getName()
 {
     return name;
 }
-string course::getDepartment()
+QString course::getDepartment()
 {
     return department;
 }

@@ -1,19 +1,27 @@
 #include "adminwindow.h"
 #include "ui_adminwindow.h"
 #include <QMessageBox>
+#include "student.h"
 #include "teacher.h"
 #include <QtDebug>
 #include "coursecreation.h"
-
+#include <QPixmap>
+#include <QPalette>
+#include "coursemanagement.h"
 adminwindow::adminwindow(MainWindow* m, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::adminwindow), mainWin(m)
 {
     ui->setupUi(this);
-    this->setStyleSheet("background-image: url(:/Images/Background_image.jpg); background-repeat: no-repeat; background-position: center;");
+    QPixmap backgroundImage(":/Images/Background_image.jpg");
+    QPalette palette;
+    palette.setBrush(QPalette::Window, QBrush(backgroundImage));
+    this->setAutoFillBackground(true);
+    this->setPalette(palette);
     curRowNum = 1;
     int rowSize = mainWin->getUserNum() + 1;
     ui->usersTableWidget->setRowCount(rowSize);
+    ui->usersTableWidget->setColumnWidth(5, 220);
     user *adminPtr = &(mainWin->admin);
     enterNewRow(adminPtr, 0);
     mainWin->nxt_id++;
@@ -84,7 +92,7 @@ bool adminwindow::validateData(QString username, QString password)
 
 void adminwindow::on_createCourseBackPushButton_clicked()
 {
-    courseCreation *createCourse = new courseCreation(this);
+    courseCreation *createCourse = new courseCreation(mainWin, this);
     hide();
     createCourse->show();
 }
@@ -169,5 +177,13 @@ void adminwindow::on_Register_clicked()
         QMessageBox::warning(this, "Error", "Please Choose eithet teacher or Student :");
     }
 
+}
+
+
+void adminwindow::on_manageCoursesBackPushButton_clicked()
+{
+    courseManagement* courseManager = new courseManagement(mainWin, this);
+    hide();
+    courseManager->show();
 }
 

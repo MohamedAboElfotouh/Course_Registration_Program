@@ -1,22 +1,23 @@
 #ifndef COURSE_H
 #define COURSE_H
 #include "schedule.h"
-#include "student.h"
-#include "teacher.h"
-#include <string>
+#include <QString>
 #include <vector>
 using namespace std;
+
+class student;
+class teacher;
 class course
 {
 public:
-    course(vector<char> ds, int sh, int sm, int eh, int em, unsigned int cr_hrs, string nm, int code, int max_cp, string dep, teacher* t);
+    course(vector<QChar> ds, int sh, int sm, int eh, int em, unsigned int cr_hrs, QString nm, int code, int max_cp, QString dep, teacher* t);
     int getStartingHour();
     int getStartingMin();
-    int geEndingHour();
+    int getEndingHour();
     int getEndingMin();
     unsigned int getCreditHours();
-    string getName();
-    string getDepartment();
+    QString getName();
+    QString getDepartment();
     int getCurrentCapacity();
     int getMaxCapacity();
     int getCRN();
@@ -29,7 +30,7 @@ public:
 private:
     schedule course_schedule;
     unsigned int credit_hours;
-    string name, department;
+    QString name, department;
     int cur_capacity, max_capacity, CRN;
     vector <student*> students_enrolled;
     teacher* teacher_assigned;

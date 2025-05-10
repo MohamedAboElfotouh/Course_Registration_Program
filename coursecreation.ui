@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>771</width>
-    <height>515</height>
+    <width>598</width>
+    <height>495</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -26,11 +26,11 @@
     <string>Back</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="CreateCourse">
+  <widget class="QPushButton" name="createCoursePushButton">
    <property name="geometry">
     <rect>
-     <x>530</x>
-     <y>460</y>
+     <x>360</x>
+     <y>440</y>
      <width>83</width>
      <height>29</height>
     </rect>
@@ -39,93 +39,458 @@
     <string>Create</string>
    </property>
   </widget>
-  <widget class="QWidget" name="formLayoutWidget">
+  <widget class="QLabel" name="Colon">
    <property name="geometry">
     <rect>
-     <x>30</x>
-     <y>190</y>
-     <width>621</width>
-     <height>211</height>
+     <x>240</x>
+     <y>147</y>
+     <width>20</width>
+     <height>41</height>
     </rect>
    </property>
-   <layout class="QFormLayout" name="formLayout">
-    <item row="0" column="1">
-     <widget class="QLineEdit" name="CourseID">
-      <property name="text">
-       <string/>
-      </property>
-     </widget>
-    </item>
-    <item row="1" column="0">
-     <widget class="QLabel" name="label_2">
-      <property name="text">
-       <string>CourseName :</string>
-      </property>
-     </widget>
-    </item>
-    <item row="1" column="1">
-     <widget class="QLineEdit" name="CourseName"/>
-    </item>
-    <item row="2" column="0">
-     <widget class="QLabel" name="label_5">
-      <property name="text">
-       <string>CreditHours  :</string>
-      </property>
-     </widget>
-    </item>
-    <item row="2" column="1">
-     <widget class="QLineEdit" name="CreditHours"/>
-    </item>
-    <item row="3" column="0">
-     <widget class="QLabel" name="ScheduleTime_2">
-      <property name="text">
-       <string>ScheduleTime  :</string>
-      </property>
-     </widget>
-    </item>
-    <item row="3" column="1">
-     <widget class="QLineEdit" name="ScheduleTime"/>
-    </item>
-    <item row="4" column="0">
-     <widget class="QLabel" name="label_3">
-      <property name="text">
-       <string>InstructorName  :</string>
-      </property>
-     </widget>
-    </item>
-    <item row="5" column="0">
-     <widget class="QLabel" name="label_4">
-      <property name="text">
-       <string>MaxEnrollment  :</string>
-      </property>
-     </widget>
-    </item>
-    <item row="5" column="1">
-     <widget class="QLineEdit" name="MaxEnrollment"/>
-    </item>
-    <item row="0" column="0">
-     <widget class="QLabel" name="label">
-      <property name="text">
-       <string>CourseID  :</string>
-      </property>
-     </widget>
-    </item>
-    <item row="4" column="1">
-     <widget class="QLineEdit" name="InstructorName"/>
-    </item>
-   </layout>
+   <property name="font">
+    <font>
+     <pointsize>15</pointsize>
+    </font>
+   </property>
+   <property name="text">
+    <string>:</string>
+   </property>
   </widget>
-  <widget class="QLabel" name="SuccessErrorMessage">
+  <widget class="QLabel" name="scheduleTimeLabel_2">
    <property name="geometry">
     <rect>
-     <x>80</x>
-     <y>460</y>
-     <width>321</width>
+     <x>21</x>
+     <y>189</y>
+     <width>161</width>
      <height>20</height>
     </rect>
    </property>
    <property name="text">
-    <string>Please fill out this form to create a course</string>
+    <string>Ending Time (24-hour format):</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="instructorNameComboBox">
+   <property name="geometry">
+    <rect>
+     <x>120</x>
+     <y>223</y>
+     <width>441</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="departmentComboBox">
+   <property name="geometry">
+    <rect>
+     <x>110</x>
+     <y>257</y>
+     <width>311</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <item>
+    <property name="text">
+     <string>Department of Architecture</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Chemistry</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Computer Science and Engineering</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Construction Engineering</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Electronics and Communications Engineering</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Mathematics and Actuarial Science</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Mechanical Engineering</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Petroleum and Energy Engineering</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Physics</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Rhetoric and Composition</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Department of Jounalism and Mass Communication</string>
+    </property>
+   </item>
+  </widget>
+  <widget class="QLabel" name="instructorNameLabel_2">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>260</y>
+     <width>81</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Department:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_3">
+   <property name="geometry">
+    <rect>
+     <x>220</x>
+     <y>20</y>
+     <width>221</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>20</pointsize>
+    </font>
+   </property>
+   <property name="text">
+    <string>Create Course</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="backPushButton">
+   <property name="geometry">
+    <rect>
+     <x>480</x>
+     <y>440</y>
+     <width>83</width>
+     <height>29</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Back</string>
+   </property>
+  </widget>
+  <widget class="QRadioButton" name="oneDayRadioButton">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>340</y>
+     <width>111</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>One-Day Course</string>
+   </property>
+  </widget>
+  <widget class="QRadioButton" name="twoDayRadioButton">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>370</y>
+     <width>111</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Two-Day Course</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="oneDayLabel">
+   <property name="geometry">
+    <rect>
+     <x>180</x>
+     <y>360</y>
+     <width>41</width>
+     <height>14</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Day:</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="oneDayComboBox">
+   <property name="geometry">
+    <rect>
+     <x>210</x>
+     <y>358</y>
+     <width>59</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <item>
+    <property name="text">
+     <string>U</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>M</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>T</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>W</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>R</string>
+    </property>
+   </item>
+  </widget>
+  <widget class="QComboBox" name="twoDayComboBox">
+   <property name="geometry">
+    <rect>
+     <x>210</x>
+     <y>358</y>
+     <width>59</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <item>
+    <property name="text">
+     <string>UW</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>MR</string>
+    </property>
+   </item>
+  </widget>
+  <widget class="QLabel" name="twoDayLabel">
+   <property name="geometry">
+    <rect>
+     <x>180</x>
+     <y>360</y>
+     <width>41</width>
+     <height>14</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Days:</string>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="CRNSpinBox">
+   <property name="geometry">
+    <rect>
+     <x>113</x>
+     <y>91</y>
+     <width>71</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="minimum">
+    <number>100000</number>
+   </property>
+   <property name="maximum">
+    <number>999999</number>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="startingHourspinBox">
+   <property name="geometry">
+    <rect>
+     <x>197</x>
+     <y>160</y>
+     <width>41</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="maximum">
+    <number>23</number>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="startingMinSpinBox">
+   <property name="geometry">
+    <rect>
+     <x>250</x>
+     <y>160</y>
+     <width>42</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="maximum">
+    <number>59</number>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="endingHourspinBox">
+   <property name="geometry">
+    <rect>
+     <x>197</x>
+     <y>190</y>
+     <width>41</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="maximum">
+    <number>23</number>
+   </property>
+  </widget>
+  <widget class="QLabel" name="Colon_2">
+   <property name="geometry">
+    <rect>
+     <x>240</x>
+     <y>177</y>
+     <width>20</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>15</pointsize>
+    </font>
+   </property>
+   <property name="text">
+    <string>:</string>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="endingMinSpinBox">
+   <property name="geometry">
+    <rect>
+     <x>250</x>
+     <y>190</y>
+     <width>42</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="maximum">
+    <number>59</number>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="creditHoursSpinBox">
+   <property name="geometry">
+    <rect>
+     <x>113</x>
+     <y>139</y>
+     <width>42</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="maximum">
+    <number>3</number>
+   </property>
+  </widget>
+  <widget class="QLabel" name="scheduleTimeLabel">
+   <property name="geometry">
+    <rect>
+     <x>21</x>
+     <y>163</y>
+     <width>171</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Starting Time (24-hour format):</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="creditHoursLabel">
+   <property name="geometry">
+    <rect>
+     <x>21</x>
+     <y>139</y>
+     <width>81</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Credit Hours:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="courseNameLabel">
+   <property name="geometry">
+    <rect>
+     <x>21</x>
+     <y>115</y>
+     <width>71</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Course Name:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="CRNLabel">
+   <property name="geometry">
+    <rect>
+     <x>21</x>
+     <y>91</y>
+     <width>61</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>CRN</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="instructorNameLabel">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>221</y>
+     <width>91</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Instructor:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="maxCapacityLineEdit">
+   <property name="geometry">
+    <rect>
+     <x>133</x>
+     <y>290</y>
+     <width>113</width>
+     <height>19</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="courseNameLineEdit">
+   <property name="geometry">
+    <rect>
+     <x>113</x>
+     <y>115</y>
+     <width>341</width>
+     <height>19</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="maxCapacityLabel">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>290</y>
+     <width>101</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Maximum Capacity:</string>
    </property>
   </widget>
  </widget>

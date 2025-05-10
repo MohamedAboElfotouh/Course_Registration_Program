@@ -16,7 +16,7 @@
   <widget class="QPushButton" name="backPushButton">
    <property name="geometry">
     <rect>
-     <x>600</x>
+     <x>750</x>
      <y>70</y>
      <width>71</width>
      <height>21</height>
@@ -398,7 +398,20 @@
     </font>
    </property>
    <property name="text">
-    <string>Register Student</string>
+    <string>Register User</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="manageCoursesBackPushButton">
+   <property name="geometry">
+    <rect>
+     <x>600</x>
+     <y>70</y>
+     <width>121</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Manage Courses</string>
    </property>
   </widget>
  </widget>

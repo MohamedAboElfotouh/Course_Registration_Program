@@ -52,7 +52,8 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 DISTFILES += \
-    Resources/Background_image.jpg
+    Resources/Background_image.jpg \
+    Resources/Background_image.png
 
 RESOURCES += \
     Assets.qrc

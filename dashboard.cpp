@@ -1,6 +1,8 @@
 #include "dashboard.h"
 #include "ui_dashboard.h"
 #include "courseregistration.h"
+#include <QPalette>
+#include <QPixmap>
 dashboard::dashboard(QString firstName, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::dashboard)
@@ -8,7 +10,11 @@ dashboard::dashboard(QString firstName, QWidget *parent)
     ui->setupUi(this);
 
     ui->welcomeLabel->setText("Welcome, " + firstName);
-    this->setStyleSheet("background-image: url(:/Images/Background_image.jpg); background-repeat: no-repeat; background-position: center;");
+    QPixmap backgroundImage(":/Images/Background_image.jpg");
+    QPalette palette;
+    palette.setBrush(QPalette::Window, QBrush(backgroundImage));
+    this->setAutoFillBackground(true);
+    this->setPalette(palette);
 }
 
 dashboard::~dashboard()

@@ -1,12 +1,18 @@
 #include "courseregistration.h"
 #include "ui_courseregistration.h"
+#include <QPixmap>
+#include <QPalette>
 
 courseRegistration::courseRegistration(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::courseRegistration)
 {
     ui->setupUi(this);
-    this->setStyleSheet("background-image: url(:/Images/Background_image.jpg); background-repeat: no-repeat; background-position: center;");
+    QPixmap backgroundImage(":/Images/Background_image.jpg");
+    QPalette palette;
+    palette.setBrush(QPalette::Window, QBrush(backgroundImage));
+    this->setAutoFillBackground(true);
+    this->setPalette(palette);
 }
 
 courseRegistration::~courseRegistration()

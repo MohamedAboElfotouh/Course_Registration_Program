@@ -1,6 +1,6 @@
 #include "schedule.h"
 
-schedule::schedule(vector <char> ds, int sh, int sm, int eh, int em)
+schedule::schedule(vector <QChar> ds, int sh, int sm, int eh, int em)
 {
     days = ds;
     starting_hour = sh;
@@ -43,7 +43,7 @@ void schedule::setEndingMin(int em)
     ending_min = em;
 }
 
-void schedule::setDays(vector <char> ds)
+void schedule::setDays(vector <QChar> ds)
 {
     days = ds;
 }

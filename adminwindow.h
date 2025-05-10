@@ -23,6 +23,8 @@ private slots:
 
     void on_createCourseBackPushButton_clicked();
 
+    void on_manageCoursesBackPushButton_clicked();
+
 private:
     Ui::adminwindow *ui;
     bool validateData(QString username, QString password);

@@ -5,12 +5,18 @@
 #include <QtDebug>
 #include "adminwindow.h"
 #include "dashboard.h"
+#include <QPalette>
+#include <QPixmap>
 login::login(MainWindow* m, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::login), mainWin(m)
 {
     ui->setupUi(this);
-    this->setStyleSheet("background-image: url(:/Images/Background_image.jpg); background-repeat: no-repeat; background-position: center;");
+    QPixmap backgroundImage(":/Images/Background_image.jpg");
+    QPalette palette;
+    palette.setBrush(QPalette::Window, QBrush(backgroundImage));
+    this->setAutoFillBackground(true);
+    this->setPalette(palette);
 }
 
 login::~login()
@@ -38,7 +44,7 @@ void login::on_loginPushButton_clicked()
         QString password = ui->passwordLineEdit->text();
         if(username == mainWin->admin.getUsername() && password == mainWin->admin.getPassword())
         {
-            adminwindow * Admin = new adminwindow(mainWin);
+            adminwindow * Admin = new adminwindow(mainWin, this);
             hide();
             Admin->show();
         }

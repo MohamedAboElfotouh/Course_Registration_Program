@@ -1,11 +1,12 @@
 #ifndef SCHEDULE_H
 #define SCHEDULE_H
 #include <vector>
+#include <QChar>
 using namespace std;
 class schedule
 {
 public:
-    schedule(vector <char> ds, int sh, int sm, int eh, int em);
+    schedule(vector <QChar> ds, int sh, int sm, int eh, int em);
     int getStartingHour();
     int getStartingMin();
     int geEndingHour();
@@ -14,10 +15,10 @@ public:
     void setStartingMin(int sm);
     void setndingHour(int eh);
     void setEndingMin(int em);
-    void setDays(vector <char> ds);
+    void setDays(vector <QChar> ds);
 
 private:
-    vector <char> days;
+    vector <QChar> days;
     int starting_hour, starting_min, ending_hour, ending_min;
 
 };
