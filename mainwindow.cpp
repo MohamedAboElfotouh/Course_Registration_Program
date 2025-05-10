@@ -12,6 +12,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     nxt_id = 1;
    loadUsersFromFile();
+    this->setStyleSheet("background-image: url(:/Images/Background_image.jpg); background-repeat: no-repeat; background-position: center;");
+
 }
 
 MainWindow::~MainWindow()

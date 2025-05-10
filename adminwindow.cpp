@@ -10,6 +10,7 @@ adminwindow::adminwindow(MainWindow* m, QWidget *parent)
     , ui(new Ui::adminwindow), mainWin(m)
 {
     ui->setupUi(this);
+    this->setStyleSheet("background-image: url(:/Images/Background_image.jpg); background-repeat: no-repeat; background-position: center;");
     curRowNum = 1;
     int rowSize = mainWin->getUserNum() + 1;
     ui->usersTableWidget->setRowCount(rowSize);

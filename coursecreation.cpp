@@ -6,6 +6,7 @@ courseCreation::courseCreation(QWidget *parent)
     , ui(new Ui::courseCreation)
 {
     ui->setupUi(this);
+    this->setStyleSheet("background-image: url(:/Images/Background_image.jpg); background-repeat: no-repeat; background-position: center;");
 }
 
 courseCreation::~courseCreation()

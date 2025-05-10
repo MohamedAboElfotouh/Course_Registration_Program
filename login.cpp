@@ -10,6 +10,7 @@ login::login(MainWindow* m, QWidget *parent)
     , ui(new Ui::login), mainWin(m)
 {
     ui->setupUi(this);
+    this->setStyleSheet("background-image: url(:/Images/Background_image.jpg); background-repeat: no-repeat; background-position: center;");
 }
 
 login::~login()
