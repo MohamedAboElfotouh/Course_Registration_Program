@@ -7,6 +7,7 @@
 #include "dashboard.h"
 #include <QPalette>
 #include <QPixmap>
+#include <QPainter>
 login::login(MainWindow* m, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::login), mainWin(m)
@@ -68,3 +69,13 @@ void login::on_loginPushButton_clicked()
     }
 }
 
+void login::paintEvent(QPaintEvent *event) {
+
+    QPainter painter(this);
+    QPixmap pixmap(":/Images/Background_image.jpg");
+    painter.drawPixmap(this->rect(), pixmap);
+    painter.fillRect(this->rect(), QColor(255, 255, 255, 50));
+    QPixmap scaled = pixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+    painter.drawPixmap(0, 0, scaled);
+    QDialog::paintEvent(event);
+}

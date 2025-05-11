@@ -2,17 +2,14 @@
 #include "ui_courseregistration.h"
 #include <QPixmap>
 #include <QPalette>
+#include <QPainter>
 
 courseRegistration::courseRegistration(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::courseRegistration)
 {
     ui->setupUi(this);
-    QPixmap backgroundImage(":/Images/Background_image.jpg");
-    QPalette palette;
-    palette.setBrush(QPalette::Window, QBrush(backgroundImage));
-    this->setAutoFillBackground(true);
-    this->setPalette(palette);
+
 }
 
 courseRegistration::~courseRegistration()
@@ -26,3 +23,13 @@ void courseRegistration::on_Back_clicked()
     parentWidget()->show();
 }
 
+void courseRegistration::paintEvent(QPaintEvent *event) {
+
+    QPainter painter(this);
+    QPixmap pixmap(":/Images/Background_image.jpg");
+    painter.drawPixmap(this->rect(), pixmap);
+    painter.fillRect(this->rect(), QColor(255, 255, 255, 50));
+    QPixmap scaled = pixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+    painter.drawPixmap(0, 0, scaled);
+    QDialog::paintEvent(event);
+}

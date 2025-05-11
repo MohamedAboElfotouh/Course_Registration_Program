@@ -1,6 +1,6 @@
 #ifndef ADMINWINDOW_H
 #define ADMINWINDOW_H
-
+#include <QPainter>
 #include <QDialog>
 #include "user.h"
 #include "mainwindow.h"
@@ -15,7 +15,7 @@ class adminwindow : public QDialog
 public:
     explicit adminwindow(MainWindow* m, QWidget *parent = nullptr);
     ~adminwindow();
-
+   void paintEvent(QPaintEvent *event) override;
 private slots:
     void on_backPushButton_clicked();
 

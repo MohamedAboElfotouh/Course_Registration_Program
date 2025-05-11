@@ -3,6 +3,7 @@
 #include "courseregistration.h"
 #include <QPalette>
 #include <QPixmap>
+#include <QPainter>
 dashboard::dashboard(QString firstName, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::dashboard)
@@ -10,11 +11,8 @@ dashboard::dashboard(QString firstName, QWidget *parent)
     ui->setupUi(this);
 
     ui->welcomeLabel->setText("Welcome, " + firstName);
-    QPixmap backgroundImage(":/Images/Background_image.jpg");
-    QPalette palette;
-    palette.setBrush(QPalette::Window, QBrush(backgroundImage));
-    this->setAutoFillBackground(true);
-    this->setPalette(palette);
+
+
 }
 
 dashboard::~dashboard()
@@ -35,4 +33,13 @@ void dashboard::on_RegisterOrDrop_clicked()
     hide();
     Register->show();
 }
+void dashboard::paintEvent(QPaintEvent *event) {
 
+    QPainter painter(this);
+    QPixmap pixmap(":/Images/Background_image.jpg");
+    painter.drawPixmap(this->rect(), pixmap);
+    painter.fillRect(this->rect(), QColor(255, 255, 255, 50));
+    QPixmap scaled = pixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+    painter.drawPixmap(0, 0, scaled);
+    QDialog::paintEvent(event);
+}

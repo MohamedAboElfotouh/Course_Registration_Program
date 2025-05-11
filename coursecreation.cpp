@@ -7,17 +7,14 @@
 #include <QMessageBox>
 #include "course.h"
 #include <QDebug>
+#include <QPainter>
 courseCreation::courseCreation(MainWindow* m, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::courseCreation), mainWin(m)
 {
     ui->setupUi(this);
     teachers_vector = mainWin->getTeachers();
-    QPixmap backgroundImage(":/Images/Background_image.jpg");
-    QPalette palette;
-    palette.setBrush(QPalette::Window, QBrush(backgroundImage));
-    this->setAutoFillBackground(true);
-    this->setPalette(palette);
+
     fillTeacherCombobox();
     ui->oneDayLabel->hide();
     ui->oneDayComboBox->hide();
@@ -115,3 +112,13 @@ void courseCreation::on_createCoursePushButton_clicked()
     }
 }
 
+void courseCreation::paintEvent(QPaintEvent *event) {
+
+    QPainter painter(this);
+    QPixmap pixmap(":/Images/Background_image.jpg");
+    painter.drawPixmap(this->rect(), pixmap);
+    painter.fillRect(this->rect(), QColor(255, 255, 255, 50));
+    QPixmap scaled = pixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+    painter.drawPixmap(0, 0, scaled);
+    QDialog::paintEvent(event);
+}

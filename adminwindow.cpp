@@ -8,16 +8,14 @@
 #include <QPixmap>
 #include <QPalette>
 #include "coursemanagement.h"
+#include <QPainter>
+#include <QDialog>
 adminwindow::adminwindow(MainWindow* m, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::adminwindow), mainWin(m)
 {
     ui->setupUi(this);
-    QPixmap backgroundImage(":/Images/Background_image.jpg");
-    QPalette palette;
-    palette.setBrush(QPalette::Window, QBrush(backgroundImage));
-    this->setAutoFillBackground(true);
-    this->setPalette(palette);
+
     curRowNum = 1;
     int rowSize = mainWin->getUserNum() + 1;
     ui->usersTableWidget->setRowCount(rowSize);
@@ -187,3 +185,13 @@ void adminwindow::on_manageCoursesBackPushButton_clicked()
     courseManager->show();
 }
 
+void adminwindow::paintEvent(QPaintEvent *event) {
+
+    QPainter painter(this);
+    QPixmap pixmap(":/Images/Background_image.jpg");
+    painter.drawPixmap(this->rect(), pixmap);
+    painter.fillRect(this->rect(), QColor(255, 255, 255, 50));
+    QPixmap scaled = pixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+    painter.drawPixmap(0, 0, scaled);
+    QDialog::paintEvent(event);
+}

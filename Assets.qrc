@@ -1,7 +1,5 @@
 <RCC>
     <qresource prefix="/">
         <file>Images/Background_image.jpg</file>
-        <file>Images/Background_image.png</file>
-        <file>Images/Background_image_2.png</file>
     </qresource>
 </RCC>

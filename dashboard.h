@@ -13,6 +13,7 @@ class dashboard : public QDialog
 
 public:
     explicit dashboard(QString firstName, QWidget *parent = nullptr);
+      void paintEvent(QPaintEvent *event) override;
     ~dashboard();
 
 private slots:

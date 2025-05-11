@@ -14,7 +14,7 @@ class login : public QDialog
 public:
     explicit login(MainWindow* m, QWidget *parent = nullptr);
     ~login();
-
+void paintEvent(QPaintEvent *event) override;
 private slots:
     void on_backPushButton_clicked();
 

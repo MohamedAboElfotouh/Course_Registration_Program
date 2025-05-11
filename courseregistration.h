@@ -13,6 +13,7 @@ class courseRegistration : public QDialog
 
 public:
     explicit courseRegistration(QWidget *parent = nullptr);
+    void paintEvent(QPaintEvent *event) override;
     ~courseRegistration();
 
 private slots:
