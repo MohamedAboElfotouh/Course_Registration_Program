@@ -116,7 +116,7 @@ void dashboard::updateCourseInstructorTable()
 
 void dashboard::on_Drop_clicked()
 {
-    student *s=dynamic_cast<student* > (u);
+    student *s=dynamic_cast<student*> (u);
     coursedrop* drop = new coursedrop(mainWin,s, this);
     hide();
     drop->show();

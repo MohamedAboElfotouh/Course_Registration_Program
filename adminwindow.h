@@ -25,12 +25,17 @@ private slots:
 
     void on_manageCoursesBackPushButton_clicked();
 
+    void on_deleteUserPushButton_clicked();
+
 private:
     Ui::adminwindow *ui;
     bool validateData(QString username, QString password);
     int curRowNum;
     void enterNewRow(user* u, int rowNum);
     MainWindow* mainWin;
+    bool isValidUsername(const QString& username);
+    bool isValidPassword(const QString& password);
+    bool isValidName(const QString& name);
 };
 
 #endif // ADMINWINDOW_H

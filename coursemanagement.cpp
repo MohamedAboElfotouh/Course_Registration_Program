@@ -106,6 +106,8 @@ void courseManagement::on_deleteCoursePushButton_clicked()
         {
             course* c = mainWin->findCourse(ui->courseTableWidget->item(rowNum, 0)->text().toInt());
             mainWin->removeCourse(c);
+            teacher* t = c->getTeacherAssigned();
+            t->removeCourse(c);
             mainWin->saveCoursesToFile();
             hide();
             courseManagement* newCourseManager = new courseManagement(mainWin, this->parentWidget());

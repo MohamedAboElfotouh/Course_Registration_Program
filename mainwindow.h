@@ -4,7 +4,7 @@
 #include <QMainWindow>
 #include "user.h"
 #include "course.h"
-#include <queue>
+#include <QList>
 #include <map>
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -20,6 +20,7 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
     void addUser(user* u);
+    void deleteUser(user* u);
     user* findUser(const QString& username);
     int nxt_id = 2;
     user admin;
@@ -36,15 +37,18 @@ public:
     vector <teacher*> getTeachers();
     void addCourse(course* c);
     course* findCourse(const int& CRN);
-    void checkWaitlist(course* c);
- vector <course*> coursesAvailable;
+    vector <course*> coursesAvailable;
+    bool checkWaitlist(course* c);
+    void addToWaitList(course* c, student* s);
+    bool isInWaitList(course* c, student* s);
+
+
 private slots:
     void on_loginPushButton_clicked();
 
 private:
     Ui::MainWindow *ui;
     vector <user*> registeredUsers;
-
-    map<course*,queue<student*>> waitList;
+    map<course*,QList<student*>> waitList;
 };
 #endif // MAINWINDOW_H

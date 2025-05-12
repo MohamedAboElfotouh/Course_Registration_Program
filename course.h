@@ -25,6 +25,7 @@ public:
     vector <student*> getStudentsEnrolled();
     teacher* getTeacherAssigned();
     bool addStudent(student* s);
+    void dropStudent(student* s);
 
 
 

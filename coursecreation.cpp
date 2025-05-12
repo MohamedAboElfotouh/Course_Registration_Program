@@ -105,6 +105,7 @@ void courseCreation::on_createCoursePushButton_clicked()
         {
             course* c = new course(days, sh, sm, eh, em, cr_hrs, crs_name,code,max_cap,dep,t);
             mainWin->addCourse(c);
+            t->addCourse(c);
             mainWin->saveCoursesToFile();
             QMessageBox::information(this, "Done", "Course Added.");
         }
