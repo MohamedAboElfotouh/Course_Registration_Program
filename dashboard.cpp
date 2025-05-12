@@ -11,7 +11,7 @@
 #include "student.h"
 dashboard::dashboard(user *u, QWidget *parent,MainWindow *m)
     : QDialog(parent)
-    , ui(new Ui::dashboard), mainWin(m)
+    , ui(new Ui::dashboard), mainWin(m), u(u)
 {
     ui->setupUi(this);
     ui->courseInstructorTableWidget->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -40,7 +40,7 @@ void dashboard::on_Back_clicked()
 
 void dashboard::on_RegisterOrDrop_clicked()
 {
-    student *s=dynamic_cast<student* > (u);
+    student *s=dynamic_cast<student*> (u);
     courseRegistration* Register = new courseRegistration(this,mainWin,s);
     hide();
     Register->show();
@@ -116,7 +116,7 @@ void dashboard::updateCourseInstructorTable()
 void dashboard::on_Drop_clicked()
 {
     student *s=dynamic_cast<student* > (u);
-    coursedrop* drop = new coursedrop(this,mainWin,s);
+    coursedrop* drop = new coursedrop(mainWin,s, this);
     hide();
     drop->show();
 }

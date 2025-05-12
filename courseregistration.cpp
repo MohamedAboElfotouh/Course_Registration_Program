@@ -7,17 +7,9 @@
 
 courseRegistration::courseRegistration(QWidget *parent , MainWindow * m , student *s)
     : QDialog(parent)
-    , ui(new Ui::courseRegistration)
+    , ui(new Ui::courseRegistration), mainWin(m), cur_student(s)
 {
     ui->setupUi(this);
-    mainWin = m;
-    int n = mainWin->getCoursesNum();
-    for ( int i = 0 ; i < n ; i++){
-
-        course * c = mainWin->getCourse(i);
-
-    }
-
 
 }
 

@@ -3,6 +3,7 @@
 
 #include <QDialog>
 #include "mainwindow.h"
+#include "student.h"
 
 namespace Ui {
 class courseRegistration;
@@ -24,6 +25,7 @@ private slots:
 private:
     Ui::courseRegistration *ui;
     MainWindow * mainWin;
+    student* cur_student;
 };
 
 #endif // COURSEREGISTRATION_H

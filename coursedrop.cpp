@@ -1,7 +1,7 @@
 #include "coursedrop.h"
 #include "ui_coursedrop.h"
 
-coursedrop::coursedrop(QWidget *parent,MainWindow* m,student* s)
+coursedrop::coursedrop(MainWindow* m,student* s, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::coursedrop)
 {

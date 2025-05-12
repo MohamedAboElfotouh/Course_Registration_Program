@@ -14,7 +14,7 @@ class coursedrop : public QDialog
     Q_OBJECT
 
 public:
-    explicit coursedrop(QWidget *parent = nullptr,MainWindow* m=nullptr,student *s=nullptr);
+    explicit coursedrop(MainWindow* m, student *s, QWidget *parent = nullptr);
     ~coursedrop();
 
 private:
