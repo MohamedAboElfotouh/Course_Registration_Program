@@ -2,6 +2,7 @@
 #define DASHBOARD_H
 
 #include <QDialog>
+#include "mainwindow.h"
 
 namespace Ui {
 class dashboard;
@@ -12,10 +13,10 @@ class dashboard : public QDialog
     Q_OBJECT
 
 public:
-    explicit dashboard(QString firstName, QWidget *parent = nullptr);
+    explicit dashboard(QString firstName, QWidget *parent = nullptr,MainWindow *mainWin=nullptr);
       void paintEvent(QPaintEvent *event) override;
     ~dashboard();
-
+      void updateCourseInstructorTable();
 private slots:
     void on_Back_clicked();
 
@@ -23,6 +24,7 @@ private slots:
 
 private:
     Ui::dashboard *ui;
+    MainWindow *mainWin;
 };
 
 #endif // DASHBOARD_H
