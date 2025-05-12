@@ -11,7 +11,7 @@
 
 reports::reports(QWidget *parent,user* u,MainWindow*m)
     : QDialog(parent)
-    , ui(new Ui::reports),mainWin(m),u(u)
+    , ui(new Ui::reports),u(u),mainWin(m)
 {
     ui->setupUi(this);
     updatereportstable();
@@ -50,19 +50,19 @@ void reports::updatereportstable()
         vector<course*> coursesEnrolled = s->getCoursesEnrolled();
 
         ui->reportTable->setColumnCount(6);
-        QStringList headers = {"Course Name", "Starting Hour", "Starting Min", "Ending Hour", "Ending Min", "Days"};
+        QStringList headers = {"CRN", "Course Name", "Instructor", "Credit Hours", "Department", "Schedule"};
         ui->reportTable->setHorizontalHeaderLabels(headers);
         ui->reportTable->setRowCount(static_cast<int>(coursesEnrolled.size()));
 
         for (int i = 0; i < static_cast<int>(coursesEnrolled.size()); i++) {
             course *c = coursesEnrolled[i];
             if (!c) continue;
-            ui->reportTable->setItem(i, 0, new QTableWidgetItem(c->getName()));
-            ui->reportTable->setItem(i, 1, new QTableWidgetItem(QString::number(c->getStartingHour())));
-            ui->reportTable->setItem(i, 2, new QTableWidgetItem(QString::number(c->getStartingMin())));
-            ui->reportTable->setItem(i, 3, new QTableWidgetItem(QString::number(c->getEndingHour())));
-            ui->reportTable->setItem(i, 4, new QTableWidgetItem(QString::number(c->getEndingMin())));
-            ui->reportTable->setItem(i, 5, new QTableWidgetItem(c->getDays()));
+            ui->reportTable->setItem(i, 0, new QTableWidgetItem(QString::number(c->getCRN())));
+            ui->reportTable->setItem(i, 1, new QTableWidgetItem(c->getName()));
+            ui->reportTable->setItem(i, 2, new QTableWidgetItem(c->getTeacherAssigned()->getFirstName() + c->getTeacherAssigned()->getLastName()));
+            ui->reportTable->setItem(i, 3, new QTableWidgetItem(QString::number(c->getCreditHours())));
+            ui->reportTable->setItem(i, 4, new QTableWidgetItem(c->getDepartment()));
+            ui->reportTable->setItem(i, 5, new QTableWidgetItem(c->getDays() + " " + QString::number(c->getStartingHour()) + ":" + QString::number(c->getStartingMin()) + " to " + QString::number(c->getEndingHour()) + ":" + QString::number(c->getEndingMin())));
         }
     }
     else if (u->getRole() == "Teacher") {

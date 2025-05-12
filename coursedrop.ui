@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Drop From</string>
   </property>
   <widget class="QLabel" name="AvailableCourses">
    <property name="geometry">
@@ -28,7 +28,7 @@
     </font>
    </property>
    <property name="text">
-    <string>Drop Courses</string>
+    <string>Drop Form</string>
    </property>
   </widget>
   <widget class="QPushButton" name="Drop">

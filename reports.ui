@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Reports Page</string>
   </property>
   <widget class="QTableWidget" name="reportTable">
    <property name="geometry">
