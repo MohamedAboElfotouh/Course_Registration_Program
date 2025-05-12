@@ -5,7 +5,7 @@
 #include <QPainter>
 #include "course.h"
 
-courseRegistration::courseRegistration(QWidget *parent , MainWindow * m , )
+courseRegistration::courseRegistration(QWidget *parent , MainWindow * m , student *s)
     : QDialog(parent)
     , ui(new Ui::courseRegistration)
 {
@@ -13,7 +13,7 @@ courseRegistration::courseRegistration(QWidget *parent , MainWindow * m , )
     mainWin = m;
     int n = mainWin->getCoursesNum();
     for ( int i = 0 ; i < n ; i++){
-        if ()
+
         course * c = mainWin->getCourse(i);
 
     }

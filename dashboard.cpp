@@ -7,15 +7,21 @@
 #include "teacher.h"
 #include "course.h"
 #include "mainwindow.h"
-dashboard::dashboard(QString firstName, QWidget *parent,MainWindow *m)
+#include "coursedrop.h"
+#include "student.h"
+dashboard::dashboard(user *u, QWidget *parent,MainWindow *m)
     : QDialog(parent)
     , ui(new Ui::dashboard), mainWin(m)
 {
     ui->setupUi(this);
     ui->courseInstructorTableWidget->setEditTriggers(QAbstractItemView::NoEditTriggers);
-
+    if(u->getRole()=="Teacher")
+    {
+        ui->Drop->hide();
+        ui->RegisterOrDrop->hide();
+    }
     updateCourseInstructorTable();
-    ui->welcomeLabel->setText("Welcome, " + firstName);
+    ui->welcomeLabel->setText("Welcome, " + u->getFirstName());
 
 
 }
@@ -34,9 +40,11 @@ void dashboard::on_Back_clicked()
 
 void dashboard::on_RegisterOrDrop_clicked()
 {
-    courseRegistration* Register = new courseRegistration(this,mainWin);
+    student *s=dynamic_cast<student* > (u);
+    courseRegistration* Register = new courseRegistration(this,mainWin,s);
     hide();
     Register->show();
+
 }
 void dashboard::paintEvent(QPaintEvent *event) {
 
@@ -103,4 +111,13 @@ void dashboard::updateCourseInstructorTable()
 
 }
 
+
+
+void dashboard::on_Drop_clicked()
+{
+    student *s=dynamic_cast<student* > (u);
+    coursedrop* drop = new coursedrop(this,mainWin,s);
+    hide();
+    drop->show();
+}
 

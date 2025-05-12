@@ -13,7 +13,7 @@ class dashboard : public QDialog
     Q_OBJECT
 
 public:
-    explicit dashboard(QString firstName, QWidget *parent = nullptr,MainWindow *mainWin=nullptr);
+    explicit dashboard(user *u, QWidget *parent = nullptr,MainWindow *mainWin=nullptr);
       void paintEvent(QPaintEvent *event) override;
     ~dashboard();
       void updateCourseInstructorTable();
@@ -22,9 +22,12 @@ private slots:
 
     void on_RegisterOrDrop_clicked();
 
+    void on_Drop_clicked();
+
 private:
     Ui::dashboard *ui;
     MainWindow *mainWin;
+    user *u;
 };
 
 #endif // DASHBOARD_H

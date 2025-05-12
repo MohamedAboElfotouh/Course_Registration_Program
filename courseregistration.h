@@ -13,7 +13,7 @@ class courseRegistration : public QDialog
     Q_OBJECT
 
 public:
-    explicit courseRegistration(QWidget *parent = nullptr , MainWindow * m = nullptr);
+    explicit courseRegistration(QWidget *parent = nullptr , MainWindow * m = nullptr,student* s=nullptr);
     void paintEvent(QPaintEvent *event) override;
     ~courseRegistration();
 
