@@ -74,3 +74,13 @@ bool course::addStudent(student* s)
     }
     return false;
 }
+
+void course::dropStudent(student* s)
+{
+    auto it = find(students_enrolled.begin(), students_enrolled.end(), s);
+    if(it != students_enrolled.end())
+    {
+        students_enrolled.erase(it);
+        cur_capacity--;
+    }
+}

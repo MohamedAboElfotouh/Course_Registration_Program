@@ -22,6 +22,8 @@ private slots:
     void on_Back_clicked();
 
 
+    void on_RegisterButton_clicked();
+
 private:
     Ui::courseRegistration *ui;
     MainWindow * mainWin;

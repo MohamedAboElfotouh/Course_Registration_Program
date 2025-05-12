@@ -17,8 +17,15 @@ public:
     explicit coursedrop(MainWindow* m, student *s, QWidget *parent = nullptr);
     ~coursedrop();
 
+private slots:
+    void on_Drop_clicked();
+
+    void on_Back_clicked();
+
 private:
     Ui::coursedrop *ui;
+    student* cur_student;
+    MainWindow* mainWin;
 };
 
 #endif // COURSEDROP_H

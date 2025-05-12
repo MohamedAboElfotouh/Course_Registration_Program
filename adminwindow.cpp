@@ -10,6 +10,7 @@
 #include "coursemanagement.h"
 #include <QPainter>
 #include <QDialog>
+#include <QRegularExpression>
 adminwindow::adminwindow(MainWindow* m, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::adminwindow), mainWin(m)
@@ -50,6 +51,24 @@ adminwindow::adminwindow(MainWindow* m, QWidget *parent)
     });
 
 
+}
+
+bool adminwindow::isValidUsername(const QString& username)
+{
+    QRegularExpression re("^[a-zA-Z0-9_-]+$");
+    return re.match(username).hasMatch() && username != "admin";
+}
+
+bool adminwindow::isValidPassword(const QString& password)
+{
+    QRegularExpression re("^[^,\\s]+$");
+    return re.match(password).hasMatch();
+}
+
+bool adminwindow::isValidName(const QString& name)
+{
+    QRegularExpression re("^[a-zA-Z]+$");
+    return re.match(name).hasMatch();
 }
 
 void adminwindow::enterNewRow(user *u, int rowNum)
@@ -106,6 +125,18 @@ void adminwindow::on_Register_clicked()
         if(missingInfo)
         {
             QMessageBox::warning(this, "Error", "Please fill in all required fields.");
+        }
+        else if(!isValidUsername(ui->UsernameLineEdit->text()))
+        {
+            QMessageBox::warning(this, "Error", "Invalid username. It should only contain letters, numbers, dashes and underscores.");
+        }
+        else if(!isValidPassword(ui->PasswordLineEdit->text()))
+        {
+            QMessageBox::warning(this, "Error", "Invalid password. It should not contain commas and whitespace.");
+        }
+        else if(!isValidName(ui->FirstNameLineEdit->text()) || !isValidName(ui->LastNameLineEdit->text()))
+        {
+            QMessageBox::warning(this, "Error", "Invalid name. Both first and last names must contain only letters.");
         }
         else
         {
@@ -196,3 +227,74 @@ void adminwindow::paintEvent(QPaintEvent *event) {
     painter.drawPixmap(0, 0, scaled);
     QDialog::paintEvent(event);
 }
+
+void adminwindow::on_deleteUserPushButton_clicked()
+{
+    QList <QTableWidgetItem*> v = ui->usersTableWidget->selectedItems();
+    if(v.empty())
+    {
+        QMessageBox::warning(this, "Error", "Please select a cell from the user you wish to delete.");
+    }
+    else
+    {
+        int rowNum = v[0]->row();
+        bool multipleRows = false;
+        int selectedCells = v.size();
+        for(int i = 1; i < selectedCells; i++)
+        {
+            if(v[i]->row() != rowNum)
+            {
+                multipleRows = true;
+                break;
+            }
+        }
+        if(multipleRows)
+        {
+            QMessageBox::warning(this, "Error", "Please select cells from only one course to delete.");
+        }
+        else
+        {
+            if(ui->usersTableWidget->item(rowNum, 0)->text() == "admin")
+            {
+                QMessageBox::warning(this, "Error", "Cannot delete admin.");
+            }
+            else
+            {
+                user* u = mainWin->findUser(ui->usersTableWidget->item(rowNum, 0)->text());
+                if(u->getRole() == "Teacher")
+                {
+                    teacher* t = dynamic_cast<teacher*>(u);
+                    vector <course*> courses_taught = t->getCoursesTaught();
+                    for(course* c: courses_taught)
+                    {
+                        vector <student*> students_enrolled = c->getStudentsEnrolled();
+                        for(student* s: students_enrolled)
+                        {
+                            s->drop_course(c);
+                        }
+                        mainWin->removeCourse(c);
+                    }
+                    delete t;
+                }
+                else
+                {
+                    student* s = dynamic_cast<student*>(u);
+                    vector <course*> courses_enrolled = s->getCoursesEnrolled();
+                    for(course* c: courses_enrolled)
+                    {
+                        s->drop_course(c);
+                    }
+                    delete s;
+
+                }
+                mainWin->deleteUser(u);
+                mainWin->saveUsersToFile();
+                mainWin->saveCoursesToFile();
+                hide();
+                adminwindow* newAdminWindow = new adminwindow(mainWin, this->parentWidget());
+                newAdminWindow->show();
+            }
+        }
+    }
+}
+
