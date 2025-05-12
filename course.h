@@ -10,11 +10,12 @@ class teacher;
 class course
 {
 public:
-    course(vector<QChar> ds, int sh, int sm, int eh, int em, unsigned int cr_hrs, QString nm, int code, int max_cp, QString dep, teacher* t);
+    course(QString ds, int sh, int sm, int eh, int em, unsigned int cr_hrs, QString nm, int code, int max_cp, QString dep, teacher* t);
     int getStartingHour();
     int getStartingMin();
     int getEndingHour();
     int getEndingMin();
+    QString getDays();
     unsigned int getCreditHours();
     QString getName();
     QString getDepartment();
@@ -23,7 +24,7 @@ public:
     int getCRN();
     vector <student*> getStudentsEnrolled();
     teacher* getTeacherAssigned();
-    void addStudent(student* s);
+    bool addStudent(student* s);
 
 
 

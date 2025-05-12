@@ -4,6 +4,8 @@
 #include <QMainWindow>
 #include "user.h"
 #include "course.h"
+#include <queue>
+#include <map>
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -27,10 +29,14 @@ public:
     course* getCourse(int idx);
     void saveUsersToFile();
     void loadUsersFromFile();
+    void saveCoursesToFile();
+    void loadCoursesFromFile();
+    void removeCourse(course* c);
     vector <student*> getStudents();
     vector <teacher*> getTeachers();
     void addCourse(course* c);
     course* findCourse(const int& CRN);
+    void checkWaitlist(course* c);
 
 private slots:
     void on_loginPushButton_clicked();
@@ -39,5 +45,6 @@ private:
     Ui::MainWindow *ui;
     vector <user*> registeredUsers;
     vector <course*> coursesAvailable;
+    map<course*,queue<student*>> waitList;
 };
 #endif // MAINWINDOW_H

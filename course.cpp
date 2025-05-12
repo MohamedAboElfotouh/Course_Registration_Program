@@ -1,5 +1,5 @@
 #include "course.h"
-course::course(vector<QChar> ds, int sh, int sm, int eh, int em, unsigned int cr_hrs, QString nm, int code, int max_cp, QString dep, teacher* t) : course_schedule(ds, sh, sm, eh, em)
+course::course(QString ds, int sh, int sm, int eh, int em, unsigned int cr_hrs, QString nm, int code, int max_cp, QString dep, teacher* t) : course_schedule(ds, sh, sm, eh, em)
 {
     credit_hours = cr_hrs;
     name = nm;
@@ -20,7 +20,7 @@ int course::getStartingMin()
 }
 int course::getEndingHour()
 {
-    return course_schedule.geEndingHour();
+    return course_schedule.getEndingHour();
 }
 int course::getEndingMin()
 {
@@ -51,6 +51,10 @@ QString course::getDepartment()
     return department;
 }
 
+QString course::getDays()
+{
+    return course_schedule.getDays();
+}
 vector <student*> course::getStudentsEnrolled()
 {
     return students_enrolled;
@@ -60,7 +64,13 @@ teacher* course::getTeacherAssigned()
     return teacher_assigned;
 }
 
-void course::addStudent(student* s)
+bool course::addStudent(student* s)
 {
-    students_enrolled.push_back(s);
+    if(cur_capacity < max_capacity)
+    {
+        students_enrolled.push_back(s);
+        cur_capacity++;
+        return true;
+    }
+    return false;
 }

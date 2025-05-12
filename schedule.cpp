@@ -1,6 +1,6 @@
 #include "schedule.h"
 
-schedule::schedule(vector <QChar> ds, int sh, int sm, int eh, int em)
+schedule::schedule(QString ds, int sh, int sm, int eh, int em)
 {
     days = ds;
     starting_hour = sh;
@@ -17,13 +17,18 @@ int schedule::getStartingMin()
 {
     return starting_min;
 }
-int schedule::geEndingHour()
+int schedule::getEndingHour()
 {
     return ending_hour;
 }
 int schedule::getEndingMin()
 {
     return ending_min;
+}
+
+QString schedule::getDays()
+{
+    return days;
 }
 
 void schedule::setStartingHour(int sh)
@@ -34,7 +39,7 @@ void schedule::setStartingMin(int sm)
 {
     starting_min = sm;
 }
-void schedule::setndingHour(int eh)
+void schedule::setEndingHour(int eh)
 {
     ending_hour = eh;
 }
@@ -43,7 +48,7 @@ void schedule::setEndingMin(int em)
     ending_min = em;
 }
 
-void schedule::setDays(vector <QChar> ds)
+void schedule::setDays(QString ds)
 {
     days = ds;
 }

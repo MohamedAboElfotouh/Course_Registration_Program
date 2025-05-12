@@ -12,6 +12,7 @@ SOURCES += \
     adminwindow.cpp \
     course.cpp \
     coursecreation.cpp \
+    courseedit.cpp \
     coursemanagement.cpp \
     courseregistration.cpp \
     dashboard.cpp \
@@ -27,6 +28,7 @@ HEADERS += \
     adminwindow.h \
     course.h \
     coursecreation.h \
+    courseedit.h \
     coursemanagement.h \
     courseregistration.h \
     dashboard.h \
@@ -40,6 +42,7 @@ HEADERS += \
 FORMS += \
     adminwindow.ui \
     coursecreation.ui \
+    courseedit.ui \
     coursemanagement.ui \
     courseregistration.ui \
     dashboard.ui \
@@ -52,8 +55,7 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 DISTFILES += \
-    Resources/Background_image.jpg \
-    Resources/Background_image.png
+    Resources/Background_image.jpg
 
 RESOURCES += \
     Assets.qrc

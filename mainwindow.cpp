@@ -15,6 +15,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     nxt_id = 1;
     loadUsersFromFile();
+    loadCoursesFromFile();
     QPixmap backgroundImage(":/Images/Background_image.jpg");
     QPalette palette;
     palette.setBrush(QPalette::Window, QBrush(backgroundImage));
@@ -126,6 +127,43 @@ void MainWindow::loadUsersFromFile()
     file.close();
 }
 
+void MainWindow::loadCoursesFromFile()
+{
+    QFile file("./courses.txt");
+    if(!file.open(QFile::ReadOnly | QIODevice::Text))
+    {
+        return;
+    }
+    QTextStream in(&file);
+    while (!in.atEnd()) {
+        QString line = in.readLine().trimmed();
+        if (line.isEmpty()) continue;
+        QStringList parts = line.split(",");
+        QString ds = parts[0];
+        int sh = parts[1].toInt();
+        int sm = parts[2].toInt();
+        int eh = parts[3].toInt();
+        int em = parts[4].toInt();
+        int cr_hrs = parts[5].toInt();
+        QString name = parts[6];
+        int CRN = parts[7].toInt();
+        int max_cap = parts[8].toInt();
+        QString dep = parts[9];
+        teacher* t = dynamic_cast<teacher*>(findUser(parts[10]));
+        course* c = new course(ds, sh, sm, eh, em, cr_hrs, name, CRN, max_cap, dep, t);
+        t->addCourse(c);
+        for(int i = 11; i < parts.size(); i++)
+        {
+            student* s = dynamic_cast<student*>(findUser(parts[11]));
+            if(c->addStudent(s))
+            {
+                s->register_course(c);
+            }
+        }
+        coursesAvailable.push_back(c);
+    }
+    file.close();
+}
 void MainWindow::saveUsersToFile()
 {
     QFile file("./users.txt");
@@ -149,6 +187,32 @@ void MainWindow::saveUsersToFile()
     }
     file.close();
 }
+
+void MainWindow::saveCoursesToFile()
+{
+    QFile file("./courses.txt");
+    if(!file.open(QIODevice::WriteOnly | QIODevice::Text))
+    {
+        QMessageBox::warning(this, "Error", "Cannot save courses file.");
+        return;
+    }
+
+    QTextStream out(&file);
+    for(course* c: coursesAvailable)
+    {
+        out << c->getDays() << "," << c->getStartingHour() << "," << c->getStartingMin() << "," << c->getEndingHour() << "," << c->getEndingMin()
+            << "," << c->getCreditHours() << "," << c->getName() << "," << c->getCRN() << "," << c->getMaxCapacity() << "," << c->getDepartment() << ","
+            << c->getTeacherAssigned()->getUsername();
+        vector <student*> v = c->getStudentsEnrolled();
+        for(student* s: v)
+        {
+            out << "," << s->getUsername() ;
+        }
+        out << "\n";
+    }
+    file.close();
+}
+
 
 vector <student*> MainWindow::getStudents()
 {
@@ -178,5 +242,17 @@ vector <teacher*> MainWindow::getTeachers()
     return teachers_vec;
 }
 
+void MainWindow::removeCourse(course* c)
+{
+    coursesAvailable.erase(::find(coursesAvailable.begin(), coursesAvailable.end(), c));
+}
 
-
+void MainWindow::checkWaitlist(course* c)
+{
+    if(!waitList[c].empty())
+    {
+        c->addStudent(waitList[c].front());
+        waitList[c].front()->register_course(c);
+        waitList[c].pop();
+    }
+}

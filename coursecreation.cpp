@@ -80,16 +80,14 @@ void courseCreation::on_createCoursePushButton_clicked()
     }
     else
     {
-        vector <QChar> days;
+        QString days;
         if(ui->twoDayRadioButton->isChecked())
         {
-            QString twoDays = ui->twoDayComboBox->currentText();
-            days.push_back(twoDays.at(0)); days.push_back(twoDays[1]);
+            days = ui->twoDayComboBox->currentText();
         }
         else
         {
-            QString oneDay = ui->oneDayComboBox->currentText();
-            days.push_back(oneDay.at(0));
+            days = ui->oneDayComboBox->currentText();
         }
         int sh = ui->startingHourspinBox->value(), sm = ui->startingMinSpinBox->value(), eh = ui->endingHourspinBox->value(), em = ui->endingMinSpinBox->value();
         int cr_hrs = ui->creditHoursSpinBox->value(), max_cap = ui->maxCapacityLineEdit->text().toInt(), code = ui->CRNSpinBox->value();
@@ -107,6 +105,7 @@ void courseCreation::on_createCoursePushButton_clicked()
         {
             course* c = new course(days, sh, sm, eh, em, cr_hrs, crs_name,code,max_cap,dep,t);
             mainWin->addCourse(c);
+            mainWin->saveCoursesToFile();
             QMessageBox::information(this, "Done", "Course Added.");
         }
     }
