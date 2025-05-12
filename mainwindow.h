@@ -37,14 +37,14 @@ public:
     void addCourse(course* c);
     course* findCourse(const int& CRN);
     void checkWaitlist(course* c);
-
+ vector <course*> coursesAvailable;
 private slots:
     void on_loginPushButton_clicked();
 
 private:
     Ui::MainWindow *ui;
     vector <user*> registeredUsers;
-    vector <course*> coursesAvailable;
+
     map<course*,queue<student*>> waitList;
 };
 #endif // MAINWINDOW_H

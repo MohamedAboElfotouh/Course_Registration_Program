@@ -20,6 +20,7 @@ SOURCES += \
     login.cpp \
     main.cpp \
     mainwindow.cpp \
+    reports.cpp \
     schedule.cpp \
     student.cpp \
     teacher.cpp \
@@ -36,6 +37,7 @@ HEADERS += \
     dashboard.h \
     login.h \
     mainwindow.h \
+    reports.h \
     schedule.h \
     student.h \
     teacher.h \
@@ -50,7 +52,8 @@ FORMS += \
     courseregistration.ui \
     dashboard.ui \
     login.ui \
-    mainwindow.ui
+    mainwindow.ui \
+    reports.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

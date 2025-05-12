@@ -9,6 +9,7 @@
 #include "mainwindow.h"
 #include "coursedrop.h"
 #include "student.h"
+#include "reports.h"
 dashboard::dashboard(user *u, QWidget *parent,MainWindow *m)
     : QDialog(parent)
     , ui(new Ui::dashboard), mainWin(m), u(u)
@@ -119,5 +120,19 @@ void dashboard::on_Drop_clicked()
     coursedrop* drop = new coursedrop(mainWin,s, this);
     hide();
     drop->show();
+}
+
+
+void dashboard::on_pushButton_clicked()
+{
+
+}
+
+
+void dashboard::on_reportsPush_clicked()
+{
+    reports *report=new reports(this,u,mainWin);
+    hide();
+    report->show();
 }
 

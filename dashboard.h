@@ -24,6 +24,10 @@ private slots:
 
     void on_Drop_clicked();
 
+    void on_pushButton_clicked();
+
+    void on_reportsPush_clicked();
+
 private:
     Ui::dashboard *ui;
     MainWindow *mainWin;
