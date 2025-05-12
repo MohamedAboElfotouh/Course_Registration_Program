@@ -24,6 +24,7 @@ courseManagement::courseManagement(MainWindow* m, QWidget *parent)
     ui->courseTableWidget->setColumnWidth(2, 200);
     ui->courseTableWidget->setColumnWidth(5, 200);
     ui->courseTableWidget->setColumnWidth(7, 150);
+    ui->courseTableWidget->setEditTriggers(QAbstractItemView::NoEditTriggers);
     for(curRowNum; curRowNum < rowSize; curRowNum++)
     {
         course *c = mainWin->getCourse(curRowNum);

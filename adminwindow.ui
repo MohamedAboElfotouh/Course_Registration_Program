@@ -19,7 +19,7 @@
      <x>750</x>
      <y>70</y>
      <width>71</width>
-     <height>21</height>
+     <height>31</height>
     </rect>
    </property>
    <property name="text">
@@ -154,9 +154,9 @@
   <widget class="QComboBox" name="Department">
    <property name="geometry">
     <rect>
-     <x>280</x>
-     <y>320</y>
-     <width>221</width>
+     <x>220</x>
+     <y>290</y>
+     <width>361</width>
      <height>41</height>
     </rect>
    </property>
@@ -236,9 +236,9 @@
   <widget class="QComboBox" name="Major">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>280</y>
-     <width>201</width>
+     <x>220</x>
+     <y>290</y>
+     <width>251</width>
      <height>28</height>
     </rect>
    </property>
@@ -304,7 +304,7 @@
      <x>450</x>
      <y>70</y>
      <width>121</width>
-     <height>21</height>
+     <height>31</height>
     </rect>
    </property>
    <property name="text">
@@ -351,25 +351,6 @@
     </property>
    </column>
   </widget>
-  <widget class="QWidget" name="layoutWidget_4">
-   <property name="geometry">
-    <rect>
-     <x>530</x>
-     <y>320</y>
-     <width>149</width>
-     <height>31</height>
-    </rect>
-   </property>
-   <layout class="QHBoxLayout" name="horizontalLayout">
-    <item>
-     <widget class="QPushButton" name="Register">
-      <property name="text">
-       <string>Register</string>
-      </property>
-     </widget>
-    </item>
-   </layout>
-  </widget>
   <widget class="Line" name="line">
    <property name="geometry">
     <rect>
@@ -407,11 +388,24 @@
      <x>600</x>
      <y>70</y>
      <width>121</width>
-     <height>21</height>
+     <height>31</height>
     </rect>
    </property>
    <property name="text">
     <string>Manage Courses</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="Register">
+   <property name="geometry">
+    <rect>
+     <x>650</x>
+     <y>330</y>
+     <width>147</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Register</string>
    </property>
   </widget>
  </widget>

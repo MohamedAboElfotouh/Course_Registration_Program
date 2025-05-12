@@ -20,6 +20,7 @@ adminwindow::adminwindow(MainWindow* m, QWidget *parent)
     int rowSize = mainWin->getUserNum() + 1;
     ui->usersTableWidget->setRowCount(rowSize);
     ui->usersTableWidget->setColumnWidth(5, 220);
+    ui->usersTableWidget->setEditTriggers(QAbstractItemView::NoEditTriggers);
     user *adminPtr = &(mainWin->admin);
     enterNewRow(adminPtr, 0);
     mainWin->nxt_id++;
