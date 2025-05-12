@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>coursedrop</class>
+ <widget class="QDialog" name="coursedrop">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1149</width>
+    <height>728</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <widget class="QLabel" name="AvailableCourses">
+   <property name="geometry">
+    <rect>
+     <x>500</x>
+     <y>40</y>
+     <width>131</width>
+     <height>61</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Drop Courses</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="RegisterButton">
+   <property name="geometry">
+    <rect>
+     <x>440</x>
+     <y>370</y>
+     <width>83</width>
+     <height>29</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Drop</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="Back">
+   <property name="geometry">
+    <rect>
+     <x>650</x>
+     <y>370</y>
+     <width>83</width>
+     <height>29</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Back</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="ListCourses">
+   <property name="geometry">
+    <rect>
+     <x>380</x>
+     <y>190</y>
+     <width>391</width>
+     <height>51</height>
+    </rect>
+   </property>
+   <property name="currentIndex">
+    <number>0</number>
+   </property>
+   <property name="minimumContentsLength">
+    <number>30</number>
+   </property>
+   <item>
+    <property name="text">
+     <string>Fundementals of data science 1</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Fundementals of data science 1</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Discrete Math</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>calculus 1</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>calculus 2</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>calculus 3</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Diffrential Equations</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Applied probability</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Fundementals of computer science 1</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Fundementals of computer science 2</string>
+    </property>
+   </item>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

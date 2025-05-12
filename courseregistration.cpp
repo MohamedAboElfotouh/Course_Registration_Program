@@ -3,12 +3,21 @@
 #include <QPixmap>
 #include <QPalette>
 #include <QPainter>
+#include "course.h"
 
-courseRegistration::courseRegistration(QWidget *parent)
+courseRegistration::courseRegistration(QWidget *parent , MainWindow * m , )
     : QDialog(parent)
     , ui(new Ui::courseRegistration)
 {
     ui->setupUi(this);
+    mainWin = m;
+    int n = mainWin->getCoursesNum();
+    for ( int i = 0 ; i < n ; i++){
+        if ()
+        course * c = mainWin->getCourse(i);
+
+    }
+
 
 }
 

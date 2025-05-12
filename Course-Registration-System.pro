@@ -12,6 +12,7 @@ SOURCES += \
     adminwindow.cpp \
     course.cpp \
     coursecreation.cpp \
+    coursedrop.cpp \
     courseedit.cpp \
     coursemanagement.cpp \
     courseregistration.cpp \
@@ -28,6 +29,7 @@ HEADERS += \
     adminwindow.h \
     course.h \
     coursecreation.h \
+    coursedrop.h \
     courseedit.h \
     coursemanagement.h \
     courseregistration.h \
@@ -42,6 +44,7 @@ HEADERS += \
 FORMS += \
     adminwindow.ui \
     coursecreation.ui \
+    coursedrop.ui \
     courseedit.ui \
     coursemanagement.ui \
     courseregistration.ui \

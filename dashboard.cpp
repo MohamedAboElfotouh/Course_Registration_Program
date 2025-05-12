@@ -34,7 +34,7 @@ void dashboard::on_Back_clicked()
 
 void dashboard::on_RegisterOrDrop_clicked()
 {
-    courseRegistration* Register = new courseRegistration(this);
+    courseRegistration* Register = new courseRegistration(this,mainWin);
     hide();
     Register->show();
 }
