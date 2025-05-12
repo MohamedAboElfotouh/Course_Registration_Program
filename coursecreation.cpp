@@ -77,7 +77,10 @@ void courseCreation::on_createCoursePushButton_clicked()
     else if(mainWin->findCourse(ui->CRNSpinBox->value()))
     {
         QMessageBox::warning(this, "Error", "This CRN already exists.");
+
     }
+
+
     else
     {
         QString days;
@@ -89,9 +92,21 @@ void courseCreation::on_createCoursePushButton_clicked()
         {
             days = ui->oneDayComboBox->currentText();
         }
-        int sh = ui->startingHourspinBox->value(), sm = ui->startingMinSpinBox->value(), eh = ui->endingHourspinBox->value(), em = ui->endingMinSpinBox->value();
-        int cr_hrs = ui->creditHoursSpinBox->value(), max_cap = ui->maxCapacityLineEdit->text().toInt(), code = ui->CRNSpinBox->value();
-        QString crs_name = ui->courseNameLineEdit->text(), dep = ui->departmentComboBox->currentText();
+
+        int sh = ui->startingHourspinBox->value();
+        int sm = ui->startingMinSpinBox->value();
+        int eh = ui->endingHourspinBox->value();
+        int em = ui->endingMinSpinBox->value();
+
+        int newStart = sh * 60 + sm;
+        int newEnd = eh * 60 + em;
+
+        int cr_hrs = ui->creditHoursSpinBox->value();
+        int max_cap = ui->maxCapacityLineEdit->text().toInt();
+        int code = ui->CRNSpinBox->value();
+        QString crs_name = ui->courseNameLineEdit->text();
+        QString dep = ui->departmentComboBox->currentText();
+
         teacher* t = nullptr;
         for(teacher* te: teachers_vector)
         {
@@ -101,9 +116,36 @@ void courseCreation::on_createCoursePushButton_clicked()
                 break;
             }
         }
+
+        // Check for scheduling conflict with teacher's other courses
         if(t)
         {
-            course* c = new course(days, sh, sm, eh, em, cr_hrs, crs_name,code,max_cap,dep,t);
+            std::vector<course*> taughtCourses = t->getCoursesTaught();
+            for (course* taught : taughtCourses)
+            {
+                int taughtStart = taught->getStartingHour() * 60 + taught->getStartingMin();
+                int taughtEnd = taught->getEndingHour() * 60 + taught->getEndingMin();
+                QString taughtDays = taught->getDays();
+
+                bool daysOverlap = false;
+                for (QChar ch : days)
+                {
+                    if (taughtDays.contains(ch))
+                    {
+                        daysOverlap = true;
+                        break;
+                    }
+                }
+
+                if (daysOverlap && !(newEnd <= taughtStart || taughtEnd <= newStart))
+                {
+                    QMessageBox::warning(this, "Scheduling Conflict",
+                                         "The selected instructor has a scheduling conflict with another course they are teaching.");
+                    return;
+                }
+            }
+
+            course* c = new course(days, sh, sm, eh, em, cr_hrs, crs_name, code, max_cap, dep, t);
             mainWin->addCourse(c);
             t->addCourse(c);
             mainWin->saveCoursesToFile();
@@ -111,6 +153,7 @@ void courseCreation::on_createCoursePushButton_clicked()
         }
     }
 }
+
 
 void courseCreation::paintEvent(QPaintEvent *event) {
 

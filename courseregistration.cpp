@@ -55,6 +55,41 @@ void courseRegistration::on_RegisterButton_clicked()
     QStringList parts = cur_text.split(",");
     int CRN = parts[1].toInt();
     course * c = mainWin->findCourse(CRN);
+
+
+    int start1 = c->getStartingHour() * 60 + c->getStartingMin();
+    int end1 = c->getEndingHour() * 60 + c->getEndingMin();
+    QString days1 = c->getDays();
+
+
+    std::vector<course*> enrolledCourses = cur_student->getCoursesEnrolled();
+
+    for (course* enrolled : enrolledCourses)
+    {
+        int start2 = enrolled->getStartingHour() * 60 + enrolled->getStartingMin();
+        int end2 = enrolled->getEndingHour() * 60 + enrolled->getEndingMin();
+        QString days2 = enrolled->getDays();
+
+        bool daysOverlap = false;
+        for (QChar ch1 : days1)
+        {
+            if (days2.contains(ch1))
+            {
+                daysOverlap = true;
+                break;
+            }
+        }
+
+
+        if (daysOverlap && !(end1 <= start2 || end2 <= start1))
+        {
+            QMessageBox::warning(this, "Time Conflict",
+                                 "This course conflicts with another you're already enrolled in.");
+            return;
+        }
+    }
+
+
     if(c->addStudent(cur_student))
     {
         cur_student->register_course(c);
