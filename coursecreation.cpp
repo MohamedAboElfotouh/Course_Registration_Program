@@ -100,13 +100,22 @@ void courseCreation::on_createCoursePushButton_clicked()
 
         int newStart = sh * 60 + sm;
         int newEnd = eh * 60 + em;
-
+        if(newEnd <= newStart)
+        {
+            QMessageBox::warning(this, "Scheduling Conflict",
+                                 "The starting time needs to be before the ending time.");
+            return;
+        }
         int cr_hrs = ui->creditHoursSpinBox->value();
         int max_cap = ui->maxCapacityLineEdit->text().toInt();
         int code = ui->CRNSpinBox->value();
-        QString crs_name = ui->courseNameLineEdit->text();
+        QString crs_name = ui->courseNameLineEdit->text().trimmed();
         QString dep = ui->departmentComboBox->currentText();
-
+        if(crs_name.contains(',') || crs_name.contains(';'))
+        {
+            QMessageBox::warning(this, "Error", "Course name must not contain comma or semi-colon.");
+            return;
+        }
         teacher* t = nullptr;
         for(teacher* te: teachers_vector)
         {

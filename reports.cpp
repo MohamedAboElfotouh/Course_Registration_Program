@@ -87,7 +87,7 @@ void reports::updatereportstable()
 
 
         ui->reportTable->setColumnCount(4);
-        QStringList headers = {"Course Name", "Department", "CRN", "Workload"};
+        QStringList headers = {"Course Name", "Department", "CRN", "Number of Students"};
         ui->reportTable->setHorizontalHeaderLabels(headers);
         ui->reportTable->setRowCount(workload);
 
@@ -97,7 +97,7 @@ void reports::updatereportstable()
             ui->reportTable->setItem(i, 0, new QTableWidgetItem(c->getName()));
             ui->reportTable->setItem(i, 1, new QTableWidgetItem(c->getDepartment()));
             ui->reportTable->setItem(i, 2, new QTableWidgetItem(QString::number(c->getCRN())));
-            ui->reportTable->setItem(i, 3, new QTableWidgetItem(QString::number(workload)));
+            ui->reportTable->setItem(i, 3, new QTableWidgetItem(QString::number(c->getCurrentCapacity())));
         }
     }
     ui->reportTable->setColumnWidth(0, 180); // Course Name

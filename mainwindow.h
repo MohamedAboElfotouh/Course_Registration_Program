@@ -41,6 +41,7 @@ public:
     bool checkWaitlist(course* c);
     void addToWaitList(course* c, student* s);
     bool isInWaitList(course* c, student* s);
+    void removeFromWaitList(student * s);
 
 
 private slots:

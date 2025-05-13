@@ -13,7 +13,7 @@ MainWindow::MainWindow(QWidget *parent)
     , admin("admin", "1", "12345", "Mohamed", "AboElfotouh", "Admin"), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    nxt_id = 1;
+    nxt_id = 2;
     loadUsersFromFile();
     loadCoursesFromFile();
     QPixmap backgroundImage(":/Images/Background_image.jpg");
@@ -330,4 +330,17 @@ bool MainWindow::isInWaitList(course* c, student* s)
         }
     }
     return false;
+}
+
+void MainWindow::removeFromWaitList(student* s)
+{
+    for(auto it = waitList.begin(); it != waitList.end(); it++)
+    {
+        auto it2 = ::find(it->second.begin(), it->second.end(), s);
+        if(it2 != it->second.end())
+        {
+            it->second.erase(it2);
+        }
+    }
+
 }

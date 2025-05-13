@@ -24,12 +24,14 @@ adminwindow::adminwindow(MainWindow* m, QWidget *parent)
     ui->usersTableWidget->setEditTriggers(QAbstractItemView::NoEditTriggers);
     user *adminPtr = &(mainWin->admin);
     enterNewRow(adminPtr, 0);
-    mainWin->nxt_id++;
     for(curRowNum; curRowNum < rowSize; curRowNum++)
     {
         user *u = mainWin->getUser(curRowNum - 1);
         enterNewRow(u, curRowNum);
-        mainWin->nxt_id++;
+        if(mainWin->nxt_id <= u->getID().toInt())
+        {
+            mainWin->nxt_id = u->getID().toInt() + 1;
+        }
     }
 
     ui->Major->hide();
@@ -61,8 +63,7 @@ bool adminwindow::isValidUsername(const QString& username)
 
 bool adminwindow::isValidPassword(const QString& password)
 {
-    QRegularExpression re("^[^,\\s]+$");
-    return re.match(password).hasMatch();
+    return !password.contains(' ') || !password.contains(',') || !password.contains(';');
 }
 
 bool adminwindow::isValidName(const QString& name)
@@ -132,7 +133,7 @@ void adminwindow::on_Register_clicked()
         }
         else if(!isValidPassword(ui->PasswordLineEdit->text()))
         {
-            QMessageBox::warning(this, "Error", "Invalid password. It should not contain commas and whitespace.");
+            QMessageBox::warning(this, "Error", "Invalid password. It should not contain commas, semi-colons and whitespace.");
         }
         else if(!isValidName(ui->FirstNameLineEdit->text()) || !isValidName(ui->LastNameLineEdit->text()))
         {
@@ -262,7 +263,7 @@ void adminwindow::on_deleteUserPushButton_clicked()
         }
         if(multipleRows)
         {
-            QMessageBox::warning(this, "Error", "Please select cells from only one course to delete.");
+            QMessageBox::warning(this, "Error", "Please select cells from only one user to delete.");
         }
         else
         {
@@ -295,7 +296,9 @@ void adminwindow::on_deleteUserPushButton_clicked()
                     for(course* c: courses_enrolled)
                     {
                         s->drop_course(c);
+                        c->dropStudent(s);
                     }
+                    mainWin->removeFromWaitList(s);
                     delete s;
 
                 }
