@@ -15,6 +15,7 @@ class coursedrop : public QDialog
 
 public:
     explicit coursedrop(MainWindow* m, student *s, QWidget *parent = nullptr);
+    void paintEvent(QPaintEvent *event) override;
     ~coursedrop();
 
 private slots:

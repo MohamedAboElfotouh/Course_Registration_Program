@@ -13,6 +13,7 @@ class courseManagement : public QDialog
 
 public:
     explicit courseManagement(MainWindow* m, QWidget *parent = nullptr);
+    void paintEvent(QPaintEvent *event) override;
     ~courseManagement();
 
 private slots:

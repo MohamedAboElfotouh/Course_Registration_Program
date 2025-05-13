@@ -8,6 +8,7 @@
 #include <QFile>
 #include <QTextStream>
 #include <QMessageBox>
+#include <QPainter>
 
 reports::reports(QWidget *parent,user* u,MainWindow*m)
     : QDialog(parent)
@@ -59,7 +60,7 @@ void reports::updatereportstable()
             if (!c) continue;
             ui->reportTable->setItem(i, 0, new QTableWidgetItem(QString::number(c->getCRN())));
             ui->reportTable->setItem(i, 1, new QTableWidgetItem(c->getName()));
-            ui->reportTable->setItem(i, 2, new QTableWidgetItem(c->getTeacherAssigned()->getFirstName() + c->getTeacherAssigned()->getLastName()));
+            ui->reportTable->setItem(i, 2, new QTableWidgetItem(c->getTeacherAssigned()->getFirstName() + " " + c->getTeacherAssigned()->getLastName()));
             ui->reportTable->setItem(i, 3, new QTableWidgetItem(QString::number(c->getCreditHours())));
             ui->reportTable->setItem(i, 4, new QTableWidgetItem(c->getDepartment()));
             ui->reportTable->setItem(i, 5, new QTableWidgetItem(c->getDays() + " " + QString::number(c->getStartingHour()) + ":" + QString::number(c->getStartingMin()) + " to " + QString::number(c->getEndingHour()) + ":" + QString::number(c->getEndingMin())));
@@ -151,4 +152,5 @@ void reports::on_backReport_clicked()
     hide();
     parentWidget()->show();
 }
+
 

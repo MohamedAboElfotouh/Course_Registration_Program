@@ -7,6 +7,7 @@
 #include <QList>
 #include <QMessageBox>
 #include "courseedit.h"
+#include <QPainter>
 courseManagement::courseManagement(MainWindow* m, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::courseManagement), mainWin(m)
@@ -149,5 +150,16 @@ void courseManagement::on_editCoursePushButton_clicked()
             hide();
         }
     }
+}
+
+void courseManagement::paintEvent(QPaintEvent *event) {
+
+    QPainter painter(this);
+    QPixmap pixmap(":/Images/Background_image.jpg");
+    painter.drawPixmap(this->rect(), pixmap);
+    painter.fillRect(this->rect(), QColor(255, 255, 255, 50));
+    QPixmap scaled = pixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+    painter.drawPixmap(0, 0, scaled);
+    QDialog::paintEvent(event);
 }
 

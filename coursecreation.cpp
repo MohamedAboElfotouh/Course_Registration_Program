@@ -117,7 +117,6 @@ void courseCreation::on_createCoursePushButton_clicked()
             }
         }
 
-        // Check for scheduling conflict with teacher's other courses
         if(t)
         {
             std::vector<course*> taughtCourses = t->getCoursesTaught();

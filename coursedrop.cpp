@@ -1,6 +1,7 @@
 #include "coursedrop.h"
 #include "ui_coursedrop.h"
 #include "dashboard.h"
+#include <QPainter>
 
 coursedrop::coursedrop(MainWindow* m,student* s, QWidget *parent)
     : QDialog(parent)
@@ -42,4 +43,16 @@ void coursedrop::on_Back_clicked()
     hide();
     Dashboard->show();
 }
+
+void coursedrop::paintEvent(QPaintEvent *event) {
+
+    QPainter painter(this);
+    QPixmap pixmap(":/Images/Background_image.jpg");
+    painter.drawPixmap(this->rect(), pixmap);
+    painter.fillRect(this->rect(), QColor(255, 255, 255, 50));
+    QPixmap scaled = pixmap.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+    painter.drawPixmap(0, 0, scaled);
+    QDialog::paintEvent(event);
+}
+
 
