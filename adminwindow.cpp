@@ -56,7 +56,7 @@ adminwindow::adminwindow(MainWindow* m, QWidget *parent)
 bool adminwindow::isValidUsername(const QString& username)
 {
     QRegularExpression re("^[a-zA-Z0-9_-]+$");
-    return re.match(username).hasMatch() && username != "admin";
+    return re.match(username).hasMatch();
 }
 
 bool adminwindow::isValidPassword(const QString& password)
@@ -173,6 +173,18 @@ void adminwindow::on_Register_clicked()
         if(missingInfo)
         {
             QMessageBox::warning(this, "Error", "Please fill in all required fields.");
+        }
+        else if(!isValidUsername(ui->UsernameLineEdit->text()))
+        {
+            QMessageBox::warning(this, "Error", "Invalid username. It should only contain letters, numbers, dashes and underscores.");
+        }
+        else if(!isValidPassword(ui->PasswordLineEdit->text()))
+        {
+            QMessageBox::warning(this, "Error", "Invalid password. It should not contain commas and whitespace.");
+        }
+        else if(!isValidName(ui->FirstNameLineEdit->text()) || !isValidName(ui->LastNameLineEdit->text()))
+        {
+            QMessageBox::warning(this, "Error", "Invalid name. Both first and last names must contain only letters.");
         }
         else
         {

@@ -20,6 +20,8 @@ public:
   private slots:
   void on_exportButton_clicked();
 
+      void on_backReport_clicked();
+
   private:
     Ui::reports *ui;
     user* u;

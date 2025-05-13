@@ -145,3 +145,10 @@ void reports::updatereportstable()
 }
 
 
+
+void reports::on_backReport_clicked()
+{
+    hide();
+    parentWidget()->show();
+}
+
